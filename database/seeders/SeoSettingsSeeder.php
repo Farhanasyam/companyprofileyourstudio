@@ -15,7 +15,7 @@ class SeoSettingsSeeder extends Seeder
         $seoSettings = [
             [
                 'key' => 'meta_title',
-                'value' => 'YourStudio - Toko Alat Lukis dan Clay Terpercaya',
+                'value' => 'Your Studio Art Store - Toko Alat Lukis dan Clay Terpercaya',
                 'type' => 'text',
                 'group' => 'seo',
                 'description' => 'Meta title untuk halaman utama website'
@@ -36,7 +36,7 @@ class SeoSettingsSeeder extends Seeder
             ],
             [
                 'key' => 'og_title',
-                'value' => 'YourStudio - Toko Alat Lukis dan Clay Terpercaya',
+                'value' => 'Your Studio Art Store - Toko Alat Lukis dan Clay Terpercaya',
                 'type' => 'text',
                 'group' => 'seo',
                 'description' => 'Open Graph title untuk social media sharing'
@@ -57,7 +57,7 @@ class SeoSettingsSeeder extends Seeder
             ],
             [
                 'key' => 'twitter_title',
-                'value' => 'YourStudio - Toko Alat Lukis dan Clay Terpercaya',
+                'value' => 'Your Studio Art Store - Toko Alat Lukis dan Clay Terpercaya',
                 'type' => 'text',
                 'group' => 'seo',
                 'description' => 'Twitter Card title'

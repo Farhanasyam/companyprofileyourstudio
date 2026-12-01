@@ -39,8 +39,8 @@ class HomeController extends Controller
         $locale = app()->getLocale();
         
         app('seo')
-            ->setTitle(__('common.about_us') . ' - ' . \App\Models\Setting::get('company_name', 'YourStudio'))
-            ->setDescription(__('common.learn_more_about') . ' ' . \App\Models\Setting::get('company_name', 'YourStudio') . ' ' . __('common.our_company'))
+            ->setTitle(__('common.about_us') . ' - ' . \App\Models\Setting::get('company_name', 'Your Studio Art Store'))
+            ->setDescription(__('common.learn_more_about') . ' ' . \App\Models\Setting::get('company_name', 'Your Studio Art Store') . ' ' . __('common.our_company'))
             ->setType('website');
 
         $aboutImages = \App\Models\Gallery::getAboutImages();
@@ -54,8 +54,8 @@ class HomeController extends Controller
         $galleryImages = \App\Models\Gallery::getGalleryImages();
 
         app('seo')
-            ->setTitle(__('common.gallery') . ' - ' . \App\Models\Setting::get('company_name', 'YourStudio'))
-            ->setDescription(__('common.gallery_meta_description', ['company' => \App\Models\Setting::get('company_name', 'YourStudio')]))
+            ->setTitle(__('common.gallery') . ' - ' . \App\Models\Setting::get('company_name', 'Your Studio Art Store'))
+            ->setDescription(__('common.gallery_meta_description', ['company' => \App\Models\Setting::get('company_name', 'Your Studio Art Store')]))
             ->setType('website');
 
         return view('gallery', compact('galleryImages'));
@@ -64,7 +64,7 @@ class HomeController extends Controller
     public function contact()
     {
         app('seo')
-            ->setTitle(__('common.contact') . ' - ' . \App\Models\Setting::get('company_name', 'YourStudio'))
+            ->setTitle(__('common.contact') . ' - ' . \App\Models\Setting::get('company_name', 'Your Studio Art Store'))
             ->setDescription(__('common.contact_meta_description'))
             ->setType('website');
 

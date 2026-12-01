@@ -70,6 +70,9 @@ class Product extends Model
     {
         \Cache::forget('order_modal_products_id');
         \Cache::forget('order_modal_products_en');
+        // Indeks pencarian instan (SearchController) ikut diperbarui
+        \Cache::forget('search_index_id');
+        \Cache::forget('search_index_en');
         foreach ([3, 6, 9] as $limit) {
             \Cache::forget("featured_products_{$limit}");
         }

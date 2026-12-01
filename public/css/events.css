@@ -272,7 +272,8 @@
 
 /* Past event card */
 .ev-card--past .ev-card__img { filter: grayscale(0.4) brightness(0.92); }
-.ev-card--past .ev-card__btn { background: var(--light-grey); color: var(--dark-grey) !important; }
+/* Event selesai: tombol krem bertulisan cokelat tua, beda dari event mendatang (sebelumnya abu tua di atas cokelat, tidak terbaca) */
+.ev-card--past .ev-card__btn { background: #efe6d8 !important; color: var(--dark-brown) !important; }
 
 /* ---------- Events Index: Empty State ---------- */
 .ev-empty {
@@ -844,8 +845,8 @@
 
 /* Final event overrides, placed after the legacy event rules. */
 .ev-page { background: #fffaf2 !important; }
-.ev-hero::before { background: linear-gradient(135deg, #fff1bd 0%, #d39f69 100%) !important; }
-.ev-hero::after { background: radial-gradient(circle, rgba(255,255,255,.28) 0%, transparent 70%) !important; }
+.ev-hero::before { background: var(--light-yellow) !important; }
+.ev-hero::after { display: none !important; }
 .ev-hero__title,
 .ev-hero__sub { color: #553914 !important; text-shadow: none !important; }
 .ev-hero__badge { background: #fde781 !important; color: #553914 !important; }

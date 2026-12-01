@@ -93,6 +93,27 @@
     </div>
 </section>
 
+{{-- Produk di artikel ini: pembaca bisa langsung melihat & memesan barang yang dibahas --}}
+@if($articleProducts->isNotEmpty())
+<section class="home-section home-section--soft article-products-section" aria-labelledby="articleProductsTitle">
+    <div class="container">
+        <div class="home-head">
+            <div>
+                <h2 class="home-head__title" id="articleProductsTitle"><span class="hl">{{ __('common.products_in_article') }}</span></h2>
+                <p class="home-head__sub">{{ __('common.products_in_article_sub') }}</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            @foreach($articleProducts as $product)
+                <div class="col-sm-6 col-lg-4">
+                    @include('partials.product-card', ['product' => $product, 'variant' => 'catalog'])
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <!-- Related Articles -->
 @if($relatedArticles->count() > 0)
 <section class="py-5 bg-light">
@@ -136,18 +157,19 @@
 @endif
 
 <!-- CTA Section -->
-<section class="py-5 bg-primary text-white">
+{{-- Pita penutup: sebelumnya teks putih di atas kuning (kontras sekitar 1.3:1), kini memakai pita cokelat tua yang sama dengan beranda --}}
+<section class="home-order">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
-                <h3 class="fw-bold mb-3">{{ __('common.article_cta_title') }}</h3>
-                <p class="lead mb-4">{{ __('common.article_cta_sub') }}</p>
-                <div class="d-flex justify-content-center gap-3">
-                    <a href="{{ route('products.index') }}" class="btn btn-light btn-lg">
-                        <i class="bi bi-box me-2"></i>{{ __('common.view_products') }}
+                <h2 class="home-order__title">{{ __('common.article_cta_title') }}</h2>
+                <p class="home-order__sub mx-auto mb-4">{{ __('common.article_cta_sub') }}</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{{ route('products.index') }}" class="home-btn home-btn--accent">
+                        {{ __('common.view_products') }}
                     </a>
-                    <a href="{{ route('articles.index') }}" class="btn btn-outline-light btn-lg">
-                        <i class="bi bi-newspaper me-2"></i>{{ __('common.other_articles') }}
+                    <a href="{{ route('articles.index') }}" class="home-btn home-btn--on-dark">
+                        {{ __('common.other_articles') }}
                     </a>
                 </div>
             </div>

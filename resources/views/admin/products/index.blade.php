@@ -53,12 +53,12 @@
                                 <td>
                                     <div class="btn-group" role="group">
                                         <a href="{{ route('admin.products.show', $product) }}" 
-                                           class="btn btn-sm btn-outline-info" title="Lihat">
-                                            <i class="bi bi-eye"></i>
+                                           class="btn btn-sm btn-outline-info" title="Lihat" aria-label="Lihat">
+                                            <i class="bi bi-eye" aria-hidden="true"></i>
                                         </a>
                                         <a href="{{ route('admin.products.edit', $product) }}" 
-                                           class="btn btn-sm btn-outline-warning" title="Edit">
-                                            <i class="bi bi-pencil"></i>
+                                           class="btn btn-sm btn-outline-warning" title="Edit" aria-label="Edit">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
                                         </a>
                                         <button type="button" 
                                                 class="btn btn-sm btn-outline-danger" 
@@ -138,7 +138,7 @@
                         <div id="editProduct" class="accordion-collapse collapse" data-bs-parent="#productGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>pensil (✏️)</strong> pada produk yang ingin diedit</li>
+                                    <li>Klik ikon <strong>pensil (<i class="bi bi-pencil" aria-hidden="true"></i>)</strong> pada produk yang ingin diedit</li>
                                     <li>Ubah informasi yang diperlukan</li>
                                     <li>Untuk mengganti gambar, upload file baru (akan mengganti yang lama)</li>
                                     <li>Klik <strong>"Update Produk"</strong> untuk menyimpan perubahan</li>
@@ -157,7 +157,7 @@
                         <div id="deleteProduct" class="accordion-collapse collapse" data-bs-parent="#productGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>tempat sampah (🗑️)</strong> pada produk yang ingin dihapus</li>
+                                    <li>Klik ikon <strong>tempat sampah (<i class="bi bi-trash" aria-hidden="true"></i>)</strong> pada produk yang ingin dihapus</li>
                                     <li>Konfirmasi penghapusan di popup yang muncul</li>
                                     <li>Produk dan semua gambar terkait akan dihapus permanen</li>
                                 </ol>

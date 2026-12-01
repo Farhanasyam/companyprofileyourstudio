@@ -7,11 +7,11 @@
             'title' => 'Panduan Dashboard',
             'intro' => 'Gunakan dashboard untuk melihat kondisi website dan menuju aksi yang paling sering digunakan.',
             'steps' => [
-                'Periksa kartu ringkasan untuk melihat jumlah produk, artikel, event, galeri, dan pesan masuk.',
-                'Klik Lihat Semua pada Kontak Terbaru atau Artikel Terbaru untuk membuka daftar lengkap.',
-                'Gunakan Aksi Cepat untuk menambahkan konten baru tanpa membuka menu sidebar.',
+                'Klik kartu ringkasan untuk langsung membuka daftar order, pesan, produk, atau konten lainnya.',
+                'Klik baris pada Order terbaru atau Pesan kontak terbaru untuk melihat detailnya.',
+                'Gunakan panel Tambah konten untuk membuat produk, artikel, event, atau galeri baru.',
             ],
-            'tip' => 'Angka Pesan Masuk berwarna merah berarti ada pesan kontak yang belum dibaca.',
+            'tip' => 'Kartu Pesan kontak berwarna oranye dan berlabel merah berarti ada pesan yang belum dibaca.',
         ];
     } elseif (request()->routeIs('admin.products.*')) {
         $guide = [
@@ -144,35 +144,24 @@
 @endphp
 
 @if($guide)
-<div class="admin-feature-guide mb-4">
-    <div class="admin-feature-guide__header">
-        <div class="d-flex align-items-start gap-3">
-            <span class="admin-feature-guide__icon"><i class="bi bi-{{ $guide['icon'] }}"></i></span>
-            <div>
-                <h5 class="mb-1">{{ $guide['title'] }}</h5>
-                <p class="mb-0">{{ $guide['intro'] }}</p>
-            </div>
-        </div>
-        <button class="btn btn-sm btn-outline-primary admin-feature-guide__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#adminFeatureGuide" aria-expanded="true" aria-controls="adminFeatureGuide">
-            <i class="bi bi-question-circle me-1"></i><span>Panduan</span>
+{{-- Panduan ringkas: satu baris pengantar, langkah-langkah dilipat. Status buka/tutup diingat per browser (lihat skrip di layout). --}}
+<div class="admin-guide mb-4">
+    <div class="admin-guide__bar">
+        <span class="admin-guide__icon" aria-hidden="true"><i class="bi bi-{{ $guide['icon'] }}"></i></span>
+        <p class="admin-guide__intro mb-0"><strong>{{ $guide['title'] }}.</strong> {{ $guide['intro'] }}</p>
+        <button class="admin-guide__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#adminFeatureGuide" aria-expanded="false" aria-controls="adminFeatureGuide">
+            <span class="admin-guide__toggle-show">Lihat langkah</span><span class="admin-guide__toggle-hide">Tutup</span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
     </div>
-    <div class="collapse show" id="adminFeatureGuide">
-        <div class="admin-feature-guide__body">
-            <div class="row g-3">
-                <div class="col-lg-8">
-                    <ol class="admin-feature-guide__steps mb-0">
-                        @foreach($guide['steps'] as $step)
-                            <li>{{ $step }}</li>
-                        @endforeach
-                    </ol>
-                </div>
-                <div class="col-lg-4">
-                    <div class="admin-feature-guide__tip">
-                        <i class="bi bi-lightbulb me-2"></i><strong>Tips:</strong> {{ $guide['tip'] }}
-                    </div>
-                </div>
-            </div>
+    <div class="collapse" id="adminFeatureGuide">
+        <div class="admin-guide__body">
+            <ol class="admin-guide__steps">
+                @foreach($guide['steps'] as $step)
+                    <li>{{ $step }}</li>
+                @endforeach
+            </ol>
+            <p class="admin-guide__tip mb-0"><i class="bi bi-lightbulb me-2" aria-hidden="true"></i><strong>Tips:</strong> {{ $guide['tip'] }}</p>
         </div>
     </div>
 </div>

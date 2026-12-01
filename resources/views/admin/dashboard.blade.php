@@ -9,174 +9,134 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
-        <h2 class="mb-1">Dashboard</h2>
-        <p class="text-muted mb-0 small">Selamat datang, <strong>{{ auth()->user()->name }}</strong>. Ringkasan konten dan aksi cepat.</p>
+        <h1 class="h2 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0 small">Selamat datang, <strong>{{ auth()->user()->name }}</strong>. Order dan pesan terbaru ada di bawah.</p>
     </div>
 </div>
 
-<!-- Stats Cards -->
-<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 g-3 mb-4">
-    <div class="col">
-        <div class="card stats-card h-100">
-            <div class="card-body text-center py-3">
-                <i class="bi bi-box fs-2 mb-1"></i>
-                <h3 class="mb-0">{{ $stats['products'] }}</h3>
-                <p class="mb-0 small">Produk</p>
-            </div>
+{{-- Ringkasan isi website. Tiap kartu membuka daftarnya; hanya pesan belum dibaca yang diberi aksen karena butuh tindakan. --}}
+@php
+    $summary = [
+        ['label' => 'Order', 'value' => $stats['orders'], 'icon' => 'cart-check', 'route' => 'admin.orders.index'],
+        ['label' => 'Pesan kontak', 'value' => $stats['contacts'], 'icon' => 'envelope', 'route' => 'admin.contacts.index', 'alert' => $stats['unread_contacts'] > 0],
+        ['label' => 'Produk', 'value' => $stats['products'], 'icon' => 'box', 'route' => 'admin.products.index'],
+        ['label' => 'Kategori', 'value' => $stats['categories'], 'icon' => 'tags', 'route' => 'admin.categories.index'],
+        ['label' => 'Artikel', 'value' => $stats['articles'], 'icon' => 'newspaper', 'route' => 'admin.articles.index'],
+        ['label' => 'Event', 'value' => $stats['events'], 'icon' => 'calendar-event', 'route' => 'admin.events.index'],
+        ['label' => 'Galeri', 'value' => $stats['galleries'], 'icon' => 'images', 'route' => 'admin.galleries.index'],
+    ];
+@endphp
+<div class="dash-summary mb-4">
+    @foreach($summary as $item)
+        <div>
+            <a href="{{ route($item['route']) }}" class="stats-card {{ !empty($item['alert']) ? 'stats-card--alert' : '' }}">
+                <span class="stats-card__label"><i class="bi bi-{{ $item['icon'] }}" aria-hidden="true"></i>{{ $item['label'] }}</span>
+                <span class="stats-card__value">{{ $item['value'] }}</span>
+                @if(!empty($item['alert']))
+                    <span class="badge bg-danger">{{ $stats['unread_contacts'] }} belum dibaca</span>
+                @endif
+            </a>
         </div>
-    </div>
-    <div class="col">
-        <div class="card stats-card h-100">
-            <div class="card-body text-center py-3">
-                <i class="bi bi-tags fs-2 mb-1"></i>
-                <h3 class="mb-0">{{ $stats['categories'] }}</h3>
-                <p class="mb-0 small">Kategori</p>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card stats-card h-100">
-            <div class="card-body text-center py-3">
-                <i class="bi bi-newspaper fs-2 mb-1"></i>
-                <h3 class="mb-0">{{ $stats['articles'] }}</h3>
-                <p class="mb-0 small">Artikel</p>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card stats-card h-100">
-            <div class="card-body text-center py-3">
-                <i class="bi bi-calendar-event fs-2 mb-1"></i>
-                <h3 class="mb-0">{{ $stats['events'] }}</h3>
-                <p class="mb-0 small">Event</p>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card stats-card h-100">
-            <div class="card-body text-center py-3">
-                <i class="bi bi-images fs-2 mb-1"></i>
-                <h3 class="mb-0">{{ $stats['galleries'] }}</h3>
-                <p class="mb-0 small">Galeri</p>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card stats-card h-100">
-            <div class="card-body text-center py-3">
-                <i class="bi bi-envelope fs-2 mb-1"></i>
-                <h3 class="mb-0">{{ $stats['contacts'] }}</h3>
-                <p class="mb-0 small">Pesan Masuk
-                    @if($stats['unread_contacts'] > 0)
-                        <span class="badge bg-danger ms-1">{{ $stats['unread_contacts'] }} baru</span>
-                    @endif
-                </p>
-            </div>
-        </div>
-    </div>
+    @endforeach
 </div>
 
-<div class="row">
-    <!-- Recent Contacts -->
-    <div class="col-md-6">
-        <div class="card">
+<div class="row g-3">
+    <!-- Order terbaru: hal pertama yang perlu ditindaklanjuti -->
+    <div class="col-lg-7">
+        <section class="card h-100" aria-labelledby="dashOrders">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Kontak Terbaru</h5>
-                <a href="{{ route('admin.contacts.index') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+                <h2 class="h5 mb-0" id="dashOrders">Order terbaru</h2>
+                <a href="{{ route('admin.orders.index') }}" class="btn btn-sm btn-outline-primary">Semua order</a>
             </div>
             <div class="card-body">
-                @if($recent_contacts->count() > 0)
-                    @foreach($recent_contacts as $contact)
-                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-                            <div>
-                                <strong>{{ $contact->name }}</strong>
-                                <br>
-                                <small class="text-muted">{{ $contact->subject }}</small>
-                            </div>
-                            <div class="text-end">
-                                <span class="badge {{ $contact->status_badge }}">{{ $contact->status_text }}</span>
-                                <br>
-                                <small class="text-muted">{{ $contact->created_at->diffForHumans() }}</small>
-                            </div>
+                @forelse($recent_orders as $order)
+                    <a href="{{ route('admin.orders.show', $order) }}" class="d-flex justify-content-between align-items-start gap-3 py-2 border-bottom text-decoration-none text-reset dash-row">
+                        <div class="min-w-0">
+                            <strong>{{ $order->nama_pemesan }}</strong>
+                            <small class="d-block text-muted text-truncate">
+                                {{ collect($order->items ?? [])->map(fn ($i) => ($i['product_name'] ?? '-') . ' × ' . ($i['qty'] ?? 0))->implode(', ') }}
+                            </small>
                         </div>
-                    @endforeach
-                @else
-                    <p class="text-muted text-center">Belum ada kontak</p>
-                @endif
+                        <div class="text-end flex-shrink-0">
+                            <small class="d-block">{{ $order->metode_pengiriman === 'ambil' ? 'Ambil di toko' : 'Dikirim' }}</small>
+                            <small class="text-muted">{{ $order->created_at->diffForHumans() }}</small>
+                        </div>
+                    </a>
+                @empty
+                    <p class="text-muted mb-0">Belum ada order. Order yang dikirim pengunjung lewat tombol Pesan di website akan muncul di sini.</p>
+                @endforelse
             </div>
-        </div>
+        </section>
     </div>
 
-    <!-- Recent Articles -->
-    <div class="col-md-6">
-        <div class="card">
+    <!-- Pesan kontak terbaru -->
+    <div class="col-lg-5">
+        <section class="card h-100" aria-labelledby="dashContacts">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Artikel Terbaru</h5>
-                <a href="{{ route('admin.articles.index') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+                <h2 class="h5 mb-0" id="dashContacts">Pesan kontak terbaru</h2>
+                <a href="{{ route('admin.contacts.index') }}" class="btn btn-sm btn-outline-primary">Semua pesan</a>
             </div>
             <div class="card-body">
-                @if($recent_articles->count() > 0)
-                    @foreach($recent_articles as $article)
-                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-                            <div>
-                                <strong>{{ $article->title }}</strong>
-                                <br>
-                                <small class="text-muted">Oleh: {{ $article->user->name }}</small>
-                            </div>
-                            <div class="text-end">
-                                <span class="badge {{ $article->status === 'published' ? 'bg-success' : 'bg-warning' }}">
-                                    {{ ucfirst($article->status) }}
-                                </span>
-                                <br>
-                                <small class="text-muted">{{ $article->created_at->diffForHumans() }}</small>
-                            </div>
+                @forelse($recent_contacts as $contact)
+                    <a href="{{ route('admin.contacts.show', $contact) }}" class="d-flex justify-content-between align-items-start gap-3 py-2 border-bottom text-decoration-none text-reset dash-row">
+                        <div class="min-w-0">
+                            <strong>{{ $contact->name }}</strong>
+                            <small class="d-block text-muted text-truncate">{{ $contact->subject }}</small>
                         </div>
-                    @endforeach
-                @else
-                    <p class="text-muted text-center">Belum ada artikel</p>
-                @endif
+                        <div class="text-end flex-shrink-0">
+                            <span class="badge {{ $contact->status_badge }}">{{ $contact->status_text }}</span>
+                            <small class="d-block text-muted">{{ $contact->created_at->diffForHumans() }}</small>
+                        </div>
+                    </a>
+                @empty
+                    <p class="text-muted mb-0">Belum ada pesan. Pesan dari formulir di halaman Kontak akan muncul di sini.</p>
+                @endforelse
             </div>
-        </div>
+        </section>
     </div>
-</div>
 
-<!-- Quick Actions -->
-<div class="row mt-4">
-    <div class="col-12">
-        <div class="card">
+    <!-- Artikel terbaru -->
+    <div class="col-lg-7">
+        <section class="card h-100" aria-labelledby="dashArticles">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0" id="dashArticles">Artikel terbaru</h2>
+                <a href="{{ route('admin.articles.index') }}" class="btn btn-sm btn-outline-primary">Semua artikel</a>
+            </div>
+            <div class="card-body">
+                @forelse($recent_articles as $article)
+                    <a href="{{ route('admin.articles.edit', $article) }}" class="d-flex justify-content-between align-items-start gap-3 py-2 border-bottom text-decoration-none text-reset dash-row">
+                        <div class="min-w-0">
+                            <strong class="d-block text-truncate">{{ $article->title }}</strong>
+                            <small class="text-muted">Oleh {{ $article->user->name ?? '-' }}</small>
+                        </div>
+                        <div class="text-end flex-shrink-0">
+                            <span class="badge {{ $article->status === 'published' ? 'bg-success' : 'bg-warning' }}">
+                                {{ $article->status === 'published' ? 'Terbit' : 'Draft' }}
+                            </span>
+                            <small class="d-block text-muted">{{ $article->created_at->diffForHumans() }}</small>
+                        </div>
+                    </a>
+                @empty
+                    <p class="text-muted mb-0">Belum ada artikel. <a href="{{ route('admin.articles.create') }}">Tulis artikel pertama</a>.</p>
+                @endforelse
+            </div>
+        </section>
+    </div>
+
+    <!-- Tambah konten -->
+    <div class="col-lg-5">
+        <section class="card h-100" aria-labelledby="dashCreate">
             <div class="card-header">
-                <h5 class="mb-0"><i class="bi bi-lightning me-2"></i>Aksi Cepat</h5>
+                <h2 class="h5 mb-0" id="dashCreate">Tambah konten</h2>
             </div>
-            <div class="card-body">
-                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-2">
-                    <div class="col">
-                        <a href="{{ route('admin.products.create') }}" class="btn btn-primary w-100">
-                            <i class="bi bi-plus-circle me-2"></i>Tambah Produk
-                        </a>
-                    </div>
-                    <div class="col">
-                        <a href="{{ route('admin.articles.create') }}" class="btn btn-primary w-100">
-                            <i class="bi bi-plus-circle me-2"></i>Tambah Artikel
-                        </a>
-                    </div>
-                    <div class="col">
-                        <a href="{{ route('admin.events.create') }}" class="btn btn-primary w-100">
-                            <i class="bi bi-plus-circle me-2"></i>Tambah Event
-                        </a>
-                    </div>
-                    <div class="col">
-                        <a href="{{ route('admin.galleries.create') }}" class="btn btn-primary w-100">
-                            <i class="bi bi-plus-circle me-2"></i>Tambah Galeri
-                        </a>
-                    </div>
-                    <div class="col">
-                        <a href="{{ route('admin.profile.edit') }}" class="btn btn-outline-primary w-100">
-                            <i class="bi bi-person-gear me-2"></i>Profil Admin
-                        </a>
-                    </div>
-                </div>
+            <div class="card-body d-grid gap-2">
+                <a href="{{ route('admin.products.create') }}" class="btn btn-primary text-start"><i class="bi bi-box me-2" aria-hidden="true"></i>Tambah produk</a>
+                <a href="{{ route('admin.articles.create') }}" class="btn btn-outline-primary text-start"><i class="bi bi-newspaper me-2" aria-hidden="true"></i>Tulis artikel</a>
+                <a href="{{ route('admin.events.create') }}" class="btn btn-outline-primary text-start"><i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Buat event</a>
+                <a href="{{ route('admin.galleries.create') }}" class="btn btn-outline-primary text-start"><i class="bi bi-images me-2" aria-hidden="true"></i>Unggah ke galeri</a>
             </div>
-        </div>
+        </section>
     </div>
 </div>
+
 @endsection

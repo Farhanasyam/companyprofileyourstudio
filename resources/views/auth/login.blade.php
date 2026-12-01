@@ -1,5 +1,5 @@
 @php
-    $companyName = \App\Models\Setting::get('company_name', 'YourStudio');
+    $companyName = \App\Models\Setting::get('company_name', 'Your Studio Art Store');
     $logoUrl = \App\Helpers\BrandHelper::logoUrl();
 @endphp
 <!DOCTYPE html>
@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Masuk Admin — {{ $companyName }}</title>
+    <title>Masuk Admin | {{ $companyName }}</title>
     <link rel="icon" href="/favicon.ico">
     <link href="/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link href="/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
@@ -32,10 +32,7 @@
             align-items: center;
             justify-content: center;
             padding: 1.5rem 1rem;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(253, 231, 129, 0.55), transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(211, 159, 105, 0.45), transparent 50%),
-                var(--cream);
+            background: var(--cream);
             color: var(--dark-brown);
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }

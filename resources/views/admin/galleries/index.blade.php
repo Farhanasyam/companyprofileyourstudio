@@ -84,20 +84,20 @@
                             <div class="card-footer bg-transparent">
                                 <div class="btn-group w-100" role="group">
                                     <a href="{{ route('admin.galleries.show', $gallery) }}" 
-                                       class="btn btn-sm btn-outline-info" title="Lihat">
-                                        <i class="bi bi-eye"></i>
+                                       class="btn btn-sm btn-outline-info" title="Lihat" aria-label="Lihat">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>
                                     <a href="{{ route('admin.galleries.edit', $gallery) }}" 
-                                       class="btn btn-sm btn-outline-warning" title="Edit">
-                                        <i class="bi bi-pencil"></i>
+                                       class="btn btn-sm btn-outline-warning" title="Edit" aria-label="Edit">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <form action="{{ route('admin.galleries.destroy', $gallery) }}" 
                                           method="POST" class="d-inline"
                                           onsubmit="return confirm('Yakin ingin menghapus galeri ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                            <i class="bi bi-trash"></i>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus" aria-label="Hapus">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </form>
                                 </div>
@@ -167,7 +167,7 @@
                         <div id="editGallery" class="accordion-collapse collapse" data-bs-parent="#galleryGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>pensil (✏️)</strong> pada galeri yang ingin diedit</li>
+                                    <li>Klik ikon <strong>pensil (<i class="bi bi-pencil" aria-hidden="true"></i>)</strong> pada galeri yang ingin diedit</li>
                                     <li>Ubah informasi yang diperlukan</li>
                                     <li>Untuk mengganti gambar, upload file baru (akan mengganti yang lama)</li>
                                     <li>Klik <strong>"Update Galeri"</strong> untuk menyimpan perubahan</li>
@@ -186,7 +186,7 @@
                         <div id="deleteGallery" class="accordion-collapse collapse" data-bs-parent="#galleryGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>tempat sampah (🗑️)</strong> pada galeri yang ingin dihapus</li>
+                                    <li>Klik ikon <strong>tempat sampah (<i class="bi bi-trash" aria-hidden="true"></i>)</strong> pada galeri yang ingin dihapus</li>
                                     <li>Konfirmasi penghapusan di popup yang muncul</li>
                                     <li>Galeri dan semua gambar terkait akan dihapus permanen</li>
                                 </ol>

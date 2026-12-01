@@ -2,15 +2,11 @@
 
 @section('content')
 <div class="index-page">
-<!-- Hero Section -->
-<section class="py-5 bg-gradient-primary index-hero">
-    <div class="container">
-        <div class="text-center">
-            <h1 class="display-5 fw-bold mb-3">{{ __('common.product_catalog') }}</h1>
-            <p class="lead mb-0">{{ __('common.product_catalog_sub') }}</p>
-        </div>
-    </div>
-</section>
+@include('partials.page-hero', [
+    'title' => __('common.product_catalog'),
+    'subtitle' => __('common.product_catalog_sub'),
+    'crumbs' => [__('common.products') => null],
+])
 
 <!-- Filter Section -->
 <section class="index-filter">

@@ -94,20 +94,20 @@
                                 <td>
                                     <div class="btn-group" role="group">
                                         <a href="{{ route('admin.contacts.show', $contact) }}" 
-                                           class="btn btn-sm btn-outline-info" title="Lihat">
-                                            <i class="bi bi-eye"></i>
+                                           class="btn btn-sm btn-outline-info" title="Lihat" aria-label="Lihat">
+                                            <i class="bi bi-eye" aria-hidden="true"></i>
                                         </a>
                                         <a href="{{ route('admin.contacts.edit', $contact) }}" 
-                                           class="btn btn-sm btn-outline-warning" title="Edit">
-                                            <i class="bi bi-pencil"></i>
+                                           class="btn btn-sm btn-outline-warning" title="Edit" aria-label="Edit">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
                                         </a>
                                         <form action="{{ route('admin.contacts.destroy', $contact) }}" 
                                               method="POST" class="d-inline"
                                               onsubmit="return confirm('Yakin ingin menghapus kontak ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                                <i class="bi bi-trash"></i>
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus" aria-label="Hapus">
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
                                             </button>
                                         </form>
                                     </div>
@@ -153,7 +153,7 @@
                         <div id="viewContact" class="accordion-collapse collapse" data-bs-parent="#contactGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>mata (👁️)</strong> pada pesan yang ingin dilihat</li>
+                                    <li>Klik ikon <strong>mata (<i class="bi bi-eye" aria-hidden="true"></i>)</strong> pada pesan yang ingin dilihat</li>
                                     <li>Pesan akan ditandai sebagai <strong>"Sudah Dibaca"</strong> otomatis</li>
                                     <li>Anda dapat melihat detail lengkap: nama, email, telepon, subjek, dan pesan</li>
                                     <li>Gunakan tombol <strong>"Balas via Email"</strong> untuk merespons pelanggan</li>
@@ -172,7 +172,7 @@
                         <div id="replyContact" class="accordion-collapse collapse" data-bs-parent="#contactGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Buka detail pesan dengan klik ikon <strong>mata (👁️)</strong></li>
+                                    <li>Buka detail pesan dengan klik ikon <strong>mata (<i class="bi bi-eye" aria-hidden="true"></i>)</strong></li>
                                     <li>Klik tombol <strong>"Balas via Email"</strong></li>
                                     <li>Email client akan terbuka dengan alamat penerima sudah terisi</li>
                                     <li>Tulis balasan yang sopan dan informatif</li>
@@ -192,7 +192,7 @@
                         <div id="editContactStatus" class="accordion-collapse collapse" data-bs-parent="#contactGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>pensil (✏️)</strong> pada pesan yang ingin diedit</li>
+                                    <li>Klik ikon <strong>pensil (<i class="bi bi-pencil" aria-hidden="true"></i>)</strong> pada pesan yang ingin diedit</li>
                                     <li>Ubah status pesan sesuai kebutuhan:
                                         <ul>
                                             <li><strong>Unread:</strong> Belum dibaca (default)</li>
@@ -216,10 +216,10 @@
                         <div id="deleteContact" class="accordion-collapse collapse" data-bs-parent="#contactGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>tempat sampah (🗑️)</strong> pada pesan yang ingin dihapus</li>
+                                    <li>Klik ikon <strong>tempat sampah (<i class="bi bi-trash" aria-hidden="true"></i>)</strong> pada pesan yang ingin dihapus</li>
                                     <li>Konfirmasi penghapusan di popup yang muncul</li>
                                     <li>Pesan akan dihapus permanen dari database</li>
-                                    <li><strong>⚠️ Peringatan:</strong> Tindakan ini tidak dapat dibatalkan</li>
+                                    <li><strong>Peringatan:</strong> Tindakan ini tidak dapat dibatalkan</li>
                                 </ol>
                             </div>
                         </div>

@@ -55,6 +55,9 @@ class ArticleController extends Controller
             ->take(3)
             ->get();
 
-        return view('articles.show', compact('article', 'relatedArticles'));
+        // Produk yang dibahas artikel (dipilih admin); hanya yang masih aktif
+        $articleProducts = $article->products()->active()->with('category')->withCount('variants')->get();
+
+        return view('articles.show', compact('article', 'relatedArticles', 'articleProducts'));
     }
 }

@@ -128,6 +128,8 @@
                         </div>
                     </div>
 
+                    @include('admin.articles._products', ['productOptions' => $productOptions, 'selected' => []])
+
                     <div class="card">
                         <div class="card-header">
                             <h6 class="mb-0">SEO Settings</h6>

@@ -61,8 +61,8 @@
                                 @endif
                             </td>
                             <td class="text-end text-nowrap">
-                                <button type="button" class="btn btn-sm btn-light variant-up" title="Naikkan"><i class="bi bi-arrow-up"></i></button>
-                                <button type="button" class="btn btn-sm btn-outline-danger variant-remove" title="Hapus varian"><i class="bi bi-trash"></i></button>
+                                <button type="button" class="btn btn-sm btn-light variant-up" title="Naikkan" aria-label="Naikkan"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-danger variant-remove" title="Hapus varian" aria-label="Hapus"><i class="bi bi-trash" aria-hidden="true"></i></button>
                             </td>
                         </tr>
                     @endforeach
@@ -81,8 +81,8 @@
         <td><input type="text" class="form-control form-control-sm" name="variants[__KEY__][name]" maxlength="255" placeholder="Mis. Motif Kucing"></td>
         <td><input type="file" class="form-control form-control-sm" name="variants[__KEY__][image]" accept="image/jpeg,image/png,image/gif,image/webp"></td>
         <td class="text-end text-nowrap">
-            <button type="button" class="btn btn-sm btn-light variant-up" title="Naikkan"><i class="bi bi-arrow-up"></i></button>
-            <button type="button" class="btn btn-sm btn-outline-danger variant-remove" title="Hapus varian"><i class="bi bi-trash"></i></button>
+            <button type="button" class="btn btn-sm btn-light variant-up" title="Naikkan" aria-label="Naikkan"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-sm btn-outline-danger variant-remove" title="Hapus varian" aria-label="Hapus"><i class="bi bi-trash" aria-hidden="true"></i></button>
         </td>
     </tr>
 </template>

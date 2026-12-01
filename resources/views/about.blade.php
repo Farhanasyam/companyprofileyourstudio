@@ -6,21 +6,18 @@
 @php
     $heroSection = $aboutSections->get('hero');
 @endphp
-<section class="py-5 bg-gradient-primary text-white">
-    <div class="container">
-        <div class="text-center">
-            <h1 class="display-4 fw-bold mb-3">{{ $heroSection ? $heroSection->getLocalizedTitle($locale) : __('common.about_us') }}</h1>
-            <p class="lead">{{ $heroSection ? $heroSection->getLocalizedSubtitle($locale) : __('common.learn_more_about') . ' ' . \App\Models\Setting::get('company_name', 'YourStudio') }}</p>
-        </div>
-    </div>
-</section>
+@include('partials.page-hero', [
+    'title' => $heroSection ? $heroSection->getLocalizedTitle($locale) : __('common.about_us'),
+    'subtitle' => $heroSection ? $heroSection->getLocalizedSubtitle($locale) : __('common.learn_more_about') . ' ' . \App\Models\Setting::get('company_name', 'Your Studio Art Store'),
+    'crumbs' => [__('common.about') => null],
+])
 
 <!-- About Content -->
 @if($aboutSections->has('history') && $aboutSections->get('history')->is_active)
 <section class="py-5 bg-gradient-primary">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-lg-6">
+            <div class="{{ $aboutImages->count() > 0 ? 'col-lg-6' : 'col-lg-9' }}">
                 @php $historySection = $aboutSections->get('history'); @endphp
                 <h2 class="fw-bold mb-4">{{ $historySection ? $historySection->getLocalizedTitle($locale) : __('common.our_story') }}</h2>
                 @if($historySection && $historySection->getLocalizedContent($locale))
@@ -30,9 +27,10 @@
                     <p>{{ $historySection->getLocalizedDescription($locale) }}</p>
                 @endif
             </div>
+            @if($aboutImages->count() > 0)
             <div class="col-lg-6">
                 @if($aboutImages->count() > 0)
-                    <div id="aboutCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div id="aboutCarousel" class="carousel slide">
                         <div class="carousel-inner">
                             @foreach($aboutImages as $index => $image)
                                 <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
@@ -47,30 +45,17 @@
                             @endforeach
                         </div>
                         @if($aboutImages->count() > 1)
-                            <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon"></span>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev" aria-label="Foto sebelumnya">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                             </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next">
-                                <span class="carousel-control-next-icon"></span>
+                            <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next" aria-label="Foto berikutnya">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
                             </button>
                         @endif
                     </div>
-                @else
-                    {{-- Ilustrasi brand saat admin belum mengunggah gambar "Tentang Kami" --}}
-                    <div class="brand-visual" aria-hidden="true">
-                        <span class="brand-visual__blob brand-visual__blob--a"></span>
-                        <span class="brand-visual__blob brand-visual__blob--b"></span>
-                        <span class="brand-visual__tile brand-visual__tile--1"><i class="bi bi-heart"></i></span>
-                        <span class="brand-visual__tile brand-visual__tile--2"><i class="bi bi-brush"></i></span>
-                        <span class="brand-visual__tile brand-visual__tile--3"><i class="bi bi-people"></i></span>
-                        <div class="brand-visual__card">
-                            <i class="bi bi-palette2"></i>
-                            <strong>{{ \App\Helpers\SettingHelper::getCompanyName() }}</strong>
-                            <small>{{ \App\Helpers\SettingHelper::getCompanyTagline() }}</small>
-                        </div>
-                    </div>
                 @endif
             </div>
+            @endif
         </div>
     </div>
 </section>
@@ -87,7 +72,7 @@
                     <div class="card-body text-center">
                         <div class="bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
                              style="width: 80px; height: 80px;">
-                            <i class="bi bi-eye text-white fs-2"></i>
+                            <i class="bi bi-eye fs-2 text-dark-brown" aria-hidden="true"></i>
                         </div>
                         @php $visionSection = $aboutSections->get('vision'); @endphp
                         <h4 class="fw-bold">{{ $visionSection ? $visionSection->getLocalizedTitle($locale) : __('common.vision') }}</h4>
@@ -104,7 +89,7 @@
                     <div class="card-body text-center">
                         <div class="bg-success rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
                              style="width: 80px; height: 80px;">
-                            <i class="bi bi-bullseye text-white fs-2"></i>
+                            <i class="bi bi-bullseye fs-2 text-dark-brown" aria-hidden="true"></i>
                         </div>
                         <h4 class="fw-bold">{{ $missionSection ? $missionSection->getLocalizedTitle($locale) : __('common.mission') }}</h4>
                         <p class="text-muted">{{ $missionSection && $missionSection->getLocalizedContent($locale) ? $missionSection->getLocalizedContent($locale) : __('common.mission') . ' ' . __('common.our_company') . ' belum ditentukan.' }}</p>
@@ -136,7 +121,7 @@
                 <div class="text-center">
                     <div class="bg-{{ $feature['color'] ?? 'primary' }} rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" 
                          style="width: 80px; height: 80px;">
-                        <i class="bi {{ $feature['icon'] ?? 'bi-star' }} text-white fs-2"></i>
+                        <i class="bi {{ $feature['icon'] ?? 'bi-star' }} fs-2 text-dark-brown" aria-hidden="true"></i>
                     </div>
                     <h5 class="fw-bold">{{ $feature['title'] ?? 'Feature' }}</h5>
                     <p class="text-muted">{{ $feature['description'] ?? 'Deskripsi feature belum ditentukan.' }}</p>
@@ -163,7 +148,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                         <div class="d-flex align-items-center justify-content-center">
-                            <i class="bi bi-geo-alt text-primary fs-3 me-3"></i>
+                            <i class="bi bi-geo-alt text-dark-brown fs-3 me-3" aria-hidden="true"></i>
                             <div class="text-start">
                                 <strong>Alamat</strong>
                                 <br>
@@ -173,7 +158,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <div class="d-flex align-items-center justify-content-center">
-                            <i class="bi bi-telephone text-primary fs-3 me-3"></i>
+                            <i class="bi bi-telephone text-dark-brown fs-3 me-3" aria-hidden="true"></i>
                             <div class="text-start">
                                 <strong>Telepon</strong>
                                 <br>
@@ -183,7 +168,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <div class="d-flex align-items-center justify-content-center">
-                            <i class="bi bi-envelope text-primary fs-3 me-3"></i>
+                            <i class="bi bi-envelope text-dark-brown fs-3 me-3" aria-hidden="true"></i>
                             <div class="text-start">
                                 <strong>Email</strong>
                                 <br>

@@ -26,7 +26,24 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        return view('admin.articles.create');
+        return view('admin.articles.create', ['productOptions' => $this->productOptions()]);
+    }
+
+    /** Daftar produk aktif untuk pilihan "Produk di artikel ini" */
+    private function productOptions()
+    {
+        return \App\Models\Product::active()->with('category:id,name')->orderBy('name')->get(['id', 'name', 'category_id']);
+    }
+
+    /** Simpan pilihan produk (maks. 6) sesuai urutan dipilih */
+    private function syncProducts(Article $article, Request $request): void
+    {
+        $ids = array_values(array_unique(array_map('intval', (array) $request->input('product_ids', []))));
+        $sync = [];
+        foreach (array_slice($ids, 0, 6) as $i => $id) {
+            $sync[$id] = ['sort_order' => $i];
+        }
+        $article->products()->sync($sync);
     }
 
     /**
@@ -51,6 +68,8 @@ class ArticleController extends Controller
                 'meta_description' => 'nullable|string',
                 'tags' => 'nullable|string',
                 'published_at' => 'nullable|date',
+                'product_ids' => 'nullable|array|max:6',
+                'product_ids.*' => 'integer|exists:products,id',
             ]);
 
         $data = $request->all();
@@ -63,8 +82,9 @@ class ArticleController extends Controller
             $slug = $baseSlug . '-' . $counter;
             $counter++;
         }
-        $data['slug'] = $slug;
                 $data = $request->only(['title', 'excerpt', 'content', 'status', 'meta_title', 'meta_description', 'tags', 'published_at']);
+        // Slug dipasang setelah $data dibentuk (sebelumnya tertimpa sehingga artikel baru tersimpan tanpa slug)
+        $data['slug'] = $slug;
         $data['user_id'] = auth()->id();
         $data['is_featured'] = $request->has('is_featured');
 
@@ -82,7 +102,8 @@ class ArticleController extends Controller
             $data['featured_image'] = ImageHelper::upload($request->file('featured_image'), ImageHelper::getFolder('article'));
         }
 
-            Article::create($data);
+            $article = Article::create($data);
+            $this->syncProducts($article, $request);
 
             if (($data['status'] ?? '') === 'published') {
                 $this->clearArticleCaches();
@@ -124,7 +145,10 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
-        return view('admin.articles.edit', compact('article'));
+        $article->load('products:id');
+        $productOptions = $this->productOptions();
+
+        return view('admin.articles.edit', compact('article', 'productOptions'));
     }
 
     /**
@@ -150,6 +174,8 @@ class ArticleController extends Controller
                 'meta_description' => 'nullable|string',
                 'tags' => 'nullable|string',
                 'published_at' => 'nullable|date',
+                'product_ids' => 'nullable|array|max:6',
+                'product_ids.*' => 'integer|exists:products,id',
             ]);
 
                 $data = $request->only(['title', 'excerpt', 'content', 'status', 'meta_title', 'meta_description', 'tags', 'published_at']);
@@ -183,6 +209,7 @@ class ArticleController extends Controller
         }
 
             $article->update($data);
+            $this->syncProducts($article, $request);
 
             if (($data['status'] ?? '') === 'published') {
                 $this->clearArticleCaches();

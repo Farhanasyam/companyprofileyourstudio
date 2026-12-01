@@ -43,8 +43,8 @@
                                 </td>
                                 <td>{{ $order->created_at->format('d M Y H:i') }}</td>
                                 <td>
-                                    <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-sm btn-outline-primary">
-                                        <i class="bi bi-eye"></i>
+                                    <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-sm btn-outline-primary" aria-label="Lihat">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>
                                 </td>
                             </tr>

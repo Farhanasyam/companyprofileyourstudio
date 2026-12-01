@@ -20,8 +20,9 @@
                 <i class="bi {{ $product->category?->placeholder_icon ?? 'bi-box-seam' }}"></i>
             </span>
         @endif
-        @if($product->is_featured)
-            <span class="prod-card__badge"><i class="bi bi-star-fill"></i> {{ __('common.featured') }}</span>
+        {{-- Di section "Produk Unggulan" beranda badge ini berulang di semua kartu, jadi hanya tampil di katalog --}}
+        @if($product->is_featured && $variant !== 'home')
+            <span class="prod-card__badge">{{ __('common.featured') }}</span>
         @endif
     </a>
     <div class="prod-card__body">

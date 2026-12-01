@@ -1,0 +1,580 @@
+/* =====================================================================
+   studio.css: lapisan desain situs publik (dimuat paling akhir)
+
+   Design Read: company profile + katalog toko alat lukis & clay untuk
+   pelanggan lokal yang memesan lewat WhatsApp; bahasa visual hangat,
+   bernuansa studio kreatif. Dial: ENERGY 3 / RHYTHM 3 / MOTION 2.
+
+   Alasan keputusan utama:
+   - Warna: kuning, krem, cokelat tua milik brand. Cokelat tua = teks & aksi,
+     kuning = satu aksen (stabilo + tombol pesan), krem = permukaan.
+   - Huruf judul: Fraunces (serif lunak, OFL, di-host sendiri) agar terasa
+     "buatan tangan" seperti studio seni; teks isi tetap font sistem agar cepat.
+   - Motif identitas: coretan stabilo kuning yang tergambar di bawah judul.
+   - Gerak: elemen muncul saat masuk layar dan stabilo tergambar, untuk
+     menuntun mata ke judul tiap bagian; tidak ada animasi yang berulang terus.
+   ===================================================================== */
+
+@font-face {
+    font-family: 'Fraunces';
+    src: url('/fonts/fraunces-latin-wght.woff2') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --surface-warm: #fffaf2;
+    --surface-soft: #f7efe3;
+    --ink: #493a2b;
+    --ink-muted: #756452;
+    --accent-deep: #8e6337;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+h1, h2, .display-4, .display-5, .display-6,
+.home-hero__title, .home-head__title, .page-hero__title,
+.prod-card__title, .art-card__title, .home-event__title,
+.ev-hero__title, .evd-hero__title, .product-detail-title {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Motif stabilo ---------- */
+.hl {
+    background-image: linear-gradient(var(--yellow), var(--yellow));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 0.38em;
+    padding: 0 .12em;
+    margin: 0 -.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+/* Dengan JS aktif, stabilo mulai kosong lalu tergambar dari kiri saat terlihat */
+.js-motion .hl { background-size: 0% 0.38em; transition: background-size .9s var(--ease-out) .15s; }
+.js-motion .hl.is-drawn,
+.js-motion .is-visible .hl { background-size: 100% 0.38em; }
+
+/* ---------- Muncul saat scroll ---------- */
+.js-motion [data-reveal] {
+    opacity: 0;
+    transition:
+        opacity .7s var(--ease-out) var(--reveal-delay, 0ms),
+        transform .7s var(--ease-out) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+.js-motion [data-reveal="up"] { transform: translateY(28px); }
+.js-motion [data-reveal="left"] { transform: translateX(-32px); }
+.js-motion [data-reveal="right"] { transform: translateX(32px); }
+.js-motion [data-reveal="pop"] { transform: scale(.92); }
+.js-motion [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* ---------- Navbar ---------- */
+.navbar-modern { transition: box-shadow .25s ease, padding .25s ease; }
+.navbar-modern.scrolled { box-shadow: 0 6px 24px rgba(85, 57, 20, .1); }
+.modern-nav .nav-link { border-radius: 10px; }
+/* Garis bawah yang memanjang saat hover menggantikan latar pil */
+.modern-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: .45rem;
+    height: 2px;
+    background: var(--dark-brown);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--ease-out);
+}
+.modern-nav .nav-link:hover { background: transparent; }
+.modern-nav .nav-link:hover::after { transform: scaleX(1); }
+.modern-nav .nav-link.active::after { display: none; }
+
+/* ---------- Tombol ---------- */
+.home-btn { position: relative; overflow: hidden; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s var(--ease-out); }
+.home-btn:hover { transform: translateY(-2px); }
+.home-btn:active { transform: translateY(0) scale(.98); }
+.home-btn .bi-arrow-right { transition: transform .25s var(--ease-out); }
+.home-btn:hover .bi-arrow-right { transform: translateX(4px); }
+
+/* ---------- Page hero (halaman dalam) ---------- */
+.page-hero {
+    background: var(--light-yellow);
+    padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid rgba(142, 99, 55, .18);
+    position: relative;
+    overflow: hidden;
+}
+.page-hero__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    font-size: .9rem;
+    color: var(--ink-muted);
+}
+.page-hero__crumbs li + li::before { content: '/'; margin-right: .35rem; color: rgba(117, 100, 82, .7); }
+.page-hero__crumbs a { color: var(--accent-deep); text-decoration: none; font-weight: 600; }
+.page-hero__crumbs a:hover { text-decoration: underline; }
+.page-hero__row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.page-hero__title {
+    font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--dark-brown);
+    margin: 0 0 .75rem;
+}
+.page-hero__sub { font-size: 1.1rem; color: #5a4630; max-width: 40rem; margin: 0; }
+.page-hero__img { width: 120px; height: 120px; object-fit: cover; border-radius: 24px; border: 4px solid #fff; transform: rotate(3deg); flex-shrink: 0; }
+
+/* ---------- Beranda: hero ---------- */
+.home-hero { position: relative; overflow: hidden; padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+.home-hero__title {
+    font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+}
+.home-hero__desc { font-size: 1.15rem; }
+
+/* Masuk bertahap saat halaman dibuka: judul, deskripsi, tombol, lalu visual */
+.js-motion .home-hero [data-enter] {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: studio-enter .8s var(--ease-out) forwards;
+    animation-delay: var(--enter-delay, 0ms);
+}
+@keyframes studio-enter { to { opacity: 1; transform: none; } }
+/* Selama intro masih menutupi layar, animasi masuk & muncul-saat-scroll ditahan,
+   lalu berjalan begitu .is-loaded dipasang (tirai mulai terangkat) */
+.js-motion:not(.is-loaded) .home-hero [data-enter] { animation-play-state: paused; }
+.js-motion:not(.is-loaded) [data-reveal].is-visible { opacity: 0; transform: translateY(28px); }
+.js-motion:not(.is-loaded) .hl.is-drawn,
+.js-motion:not(.is-loaded) .is-visible .hl { background-size: 0% 0.38em; }
+
+/* Kolase foto hero (foto dari Galeri > Hero) */
+.hero-collage { position: relative; min-height: 420px; }
+.hero-collage__item {
+    position: absolute;
+    margin: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 6px solid #fff;
+    box-shadow: 0 24px 50px -20px rgba(85, 57, 20, .45);
+    background: var(--surface-soft);
+}
+.hero-collage__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-collage__item--1 { inset: 0 18% 12% 0; transform: rotate(-2deg); z-index: 2; }
+.hero-collage__item--2 { width: 44%; aspect-ratio: 4 / 5; right: 0; top: 8%; transform: rotate(4deg); z-index: 1; }
+.hero-collage__item--3 { width: 38%; aspect-ratio: 1; right: 6%; bottom: 0; transform: rotate(-5deg); z-index: 3; }
+.hero-collage--single .hero-collage__item--1 { inset: 0; transform: rotate(-1.5deg); }
+.hero-collage__item { transition: transform .5s var(--ease-out); }
+.hero-collage__item:hover { transform: rotate(0deg) scale(1.02); z-index: 4; }
+
+/* Kartu toko: visual hero saat belum ada foto. Isinya data asli dari Pengaturan. */
+.store-card {
+    position: relative;
+    background: var(--dark-brown);
+    color: #fff;
+    border-radius: 28px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    transform: rotate(-1.5deg);
+    box-shadow: 0 30px 60px -28px rgba(85, 57, 20, .6);
+}
+.store-card::before {
+    content: '';
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 2px dashed rgba(142, 99, 55, .5);
+    border-radius: 28px;
+    z-index: -1;
+}
+.store-card__logo { width: 64px; height: 64px; border-radius: 16px; background: var(--light-yellow); display: grid; place-items: center; overflow: hidden; margin-bottom: 1rem; }
+.store-card__logo img { max-width: 80%; max-height: 80%; object-fit: contain; }
+.store-card__name { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; margin: 0 0 1.1rem; color: #fff; }
+.store-card__list { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .8rem; }
+.store-card__list li { display: flex; gap: .75rem; align-items: flex-start; color: rgba(255, 255, 255, .9); }
+.store-card__list i { color: var(--yellow); font-size: 1.1rem; margin-top: .1rem; }
+.store-card__list strong { display: block; font-size: .8rem; color: rgba(255, 255, 255, .75); font-weight: 600; }
+
+/* ---------- Beranda: kategori sebagai rak geser di ponsel ---------- */
+@media (max-width: 575.98px) {
+    .cat-rail {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-right: calc(var(--bs-gutter-x) * -.5);
+        padding-bottom: .5rem;
+        scrollbar-width: thin;
+    }
+    .cat-rail > [class*="col"] { flex: 0 0 78%; scroll-snap-align: start; }
+}
+
+/* ---------- Kartu ---------- */
+.prod-card, .art-card, .cat-tile, .home-event, .ev-card {
+    transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .2s ease !important;
+}
+.prod-card:hover, .art-card:hover { transform: translateY(-6px) !important; }
+.prod-card__img, .art-card__img { transition: transform .6s var(--ease-out) !important; }
+.prod-card:hover .prod-card__img { transform: scale(1.06); }
+.art-card:hover .art-card__img { transform: scale(1.06); }
+.prod-card__noimg i, .art-card__noimg i { transition: transform .45s var(--ease-out); }
+.prod-card:hover .prod-card__noimg i, .art-card:hover .art-card__noimg i { transform: rotate(-8deg) scale(1.12); }
+.cat-tile:hover { transform: translateY(-3px) !important; }
+.cat-tile__thumb { transition: transform .35s var(--ease-out); }
+.cat-tile:hover .cat-tile__thumb { transform: rotate(-6deg) scale(1.06); }
+.home-event:hover { transform: translateX(6px); }
+.art-card::after { display: none; }
+
+/* ---------- Beranda: artikel asimetris ---------- */
+.home-articles { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 992px) {
+    .home-articles--many { grid-template-columns: 1.35fr 1fr; }
+    .home-articles--many > :first-child { grid-row: span 2; }
+    .home-articles--many > :first-child .art-card__img-wrap { height: 300px !important; min-height: 300px !important; max-height: 300px !important; }
+}
+.home-articles--single { max-width: 420px; }
+
+/* ---------- Beranda: pita cara pesan ---------- */
+.home-order { position: relative; overflow: hidden; }
+.home-order__steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    counter-reset: step;
+    position: relative;
+}
+.home-order__step { position: relative; padding-top: 3.4rem; }
+.home-order__step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    color: var(--dark-brown);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    z-index: 1;
+}
+/* Garis penghubung antarlangkah tergambar dari kiri ke kanan saat pita terlihat */
+.home-order__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.3rem;
+    left: 3rem;
+    right: -1rem;
+    border-top: 2px dashed rgba(253, 231, 129, .55);
+    transform-origin: left;
+}
+.js-motion .home-order__step:not(:last-child)::after { transform: scaleX(0); transition: transform .8s var(--ease-out); }
+.js-motion .home-order__steps.is-visible .home-order__step:nth-child(1)::after { transform: scaleX(1); transition-delay: .3s; }
+.js-motion .home-order__steps.is-visible .home-order__step:nth-child(2)::after { transform: scaleX(1); transition-delay: .7s; }
+.home-order__step h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #fff; margin: 0 0 .35rem; }
+.home-order__step p { color: rgba(255, 255, 255, .82); margin: 0; font-size: .95rem; }
+.home-order__cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+/* Tiga kolom tetap mulai tablet agar garis penghubung selalu menunjuk ke langkah berikutnya; di ponsel ditumpuk tanpa garis */
+@media (min-width: 768px) {
+    .home-order__steps { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767.98px) {
+    .home-order__step:not(:last-child)::after { display: none; }
+}
+
+/* ---------- Halaman event & kontak memakai font judul yang sama ---------- */
+.ev-hero__title, .evd-hero__title { font-weight: 800; }
+
+/* ---------- Footer ---------- */
+.site-footer h5, .site-footer h6 { font-family: var(--font-display); }
+
+/* ---------- Kurangi gerak ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .js-motion [data-reveal],
+    .js-motion .home-hero [data-enter] { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+    .js-motion .hl { background-size: 100% 0.38em; transition: none; }
+    .js-motion .home-order__step::after { transform: none !important; transition: none !important; }
+    .prod-card:hover, .art-card:hover, .cat-tile:hover, .home-event:hover, .home-btn:hover { transform: none !important; }
+    .prod-card:hover .prod-card__img, .art-card:hover .art-card__img { transform: none; }
+}
+
+/* Ponsel: kartu toko & kolase tidak dimiringkan dan bingkai putus-putus disembunyikan agar tidak terpotong di tepi layar */
+@media (max-width: 991.98px) {
+    .store-card { transform: none; }
+    .store-card::before { display: none; }
+    .hero-collage { min-height: 300px; }
+}
+@media (max-width: 575.98px) {
+    .hero-collage { min-height: 240px; }
+    .page-hero__img { width: 84px; height: 84px; }
+}
+
+/* =====================================================================
+   Inovasi: badge keranjang, status toko, pencarian instan, terakhir dilihat
+   ===================================================================== */
+
+/* Badge keranjang: jumlah barang nyata dari keranjang tersimpan; "bump" sekali saat berubah */
+.btn-order-wa, .nav-quick__btn { position: relative; overflow: visible !important; }
+.cart-badge:not([hidden]) {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--yellow);
+    color: var(--dark-brown);
+    border: 2px solid var(--dark-brown);
+    font-size: .7rem;
+    font-weight: 800;
+    line-height: 1;
+}
+.cart-badge.is-bump { animation: cart-bump .4s var(--ease-out); }
+@keyframes cart-bump { 40% { transform: scale(1.35); } }
+
+/* Tombol cepat di ponsel (cari + keranjang) di samping tombol menu */
+.nav-quick { display: flex; align-items: center; gap: .35rem; margin-left: auto; margin-right: .5rem; }
+.nav-quick__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(85, 57, 20, .2);
+    background: #fff;
+    color: var(--dark-brown);
+    font-size: 1.15rem;
+    display: grid;
+    place-items: center;
+}
+.nav-quick__btn .cart-badge:not([hidden]) { top: -5px; right: -5px; }
+
+/* Tombol Cari di navbar desktop, dengan petunjuk tombol "/" */
+.nav-search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 40px;
+    padding: 0 .55rem 0 .85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(85, 57, 20, .22);
+    background: #fff;
+    color: var(--ink-muted);
+    font-size: .9rem;
+    font-weight: 600;
+    transition: border-color .2s ease, color .2s ease;
+}
+.nav-search-btn:hover { border-color: var(--dark-brown); color: var(--dark-brown); }
+.nav-search-btn kbd, .site-search__close kbd {
+    font-family: inherit;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: .15rem .45rem;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--accent-deep);
+    border: 1px solid rgba(142, 99, 55, .25);
+    box-shadow: none;
+}
+
+/* Status toko: titik hijau/merah menandai keadaan nyata (buka/tutup), tanpa kedip */
+.store-status:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+    font-size: .85rem;
+    color: var(--ink);
+}
+.store-status__dot { width: 8px; height: 8px; border-radius: 50%; background: #b02a37; flex-shrink: 0; }
+.store-status.is-open .store-status__dot { background: #2f7a43; box-shadow: 0 0 0 3px rgba(47, 122, 67, .2); }
+.store-status.is-open strong { color: #24572a; }
+.store-status.is-closed strong { color: #b02a37; }
+.store-status--dark:not([hidden]) { color: rgba(255, 255, 255, .88); }
+.store-status--dark.is-open strong { color: #9fe0b0; }
+.store-status--dark.is-closed strong { color: #ffb3b8; }
+.store-status--dark.is-open .store-status__dot { background: #6fcf8a; box-shadow: 0 0 0 3px rgba(111, 207, 138, .25); }
+.store-status--dark .store-status__dot { background: #ff8a93; }
+.store-card .store-status:not([hidden]) { display: flex; margin-top: .3rem; }
+
+/* Dialog pencarian */
+.site-search {
+    width: min(640px, calc(100vw - 2rem));
+    max-height: min(560px, calc(100vh - 6rem));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 30px 80px -20px rgba(55, 36, 12, .55);
+    overflow: hidden;
+}
+.site-search[open] { display: flex; flex-direction: column; animation: search-in .28s var(--ease-out); }
+.site-search::backdrop { background: rgba(55, 36, 12, .45); }
+@keyframes search-in { from { opacity: 0; transform: translateY(-12px) scale(.98); } }
+.site-search__form { display: flex; align-items: center; gap: .6rem; padding: .9rem 1rem; border-bottom: 1px solid rgba(142, 99, 55, .15); }
+.site-search__icon { color: var(--accent-deep); font-size: 1.15rem; }
+.site-search__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    font-size: 1.1rem;
+    color: var(--dark-brown);
+    background: transparent;
+    min-height: 44px;
+}
+.site-search__input::placeholder { color: #756452; }
+/* Tombol x bawaan browser disembunyikan: Escape dan tombol Esc sudah menutup, menghapus cukup dengan Backspace */
+.site-search__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* Fokus ditandai garis bawah tebal di seluruh baris input (pengganti outline bawaan) */
+.site-search__form:focus-within { box-shadow: inset 0 -3px 0 var(--dark-brown); }
+.site-search__close { border: 0; background: transparent; min-width: 44px; min-height: 44px; padding: 0; }
+.site-search__results { list-style: none; margin: 0; padding: .4rem; overflow-y: auto; }
+.site-search__results:empty { display: none; }
+.site-search__item {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .55rem .65rem;
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+}
+[aria-selected="true"] > .site-search__item { background: var(--light-yellow); box-shadow: inset 3px 0 0 var(--dark-brown); }
+.site-search__thumb {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--surface-soft);
+    color: var(--accent-deep);
+}
+.site-search__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.site-search__text { display: flex; flex-direction: column; min-width: 0; }
+.site-search__name { font-weight: 700; color: var(--dark-brown); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-search__name mark { padding: 0; background: var(--yellow); color: inherit; }
+.site-search__meta { font-size: .82rem; color: var(--ink-muted); }
+.site-search__status { margin: 0; padding: .65rem 1rem; font-size: .82rem; color: var(--ink-muted); border-top: 1px solid rgba(142, 99, 55, .12); background: #fffdf8; }
+.search-open { overflow: hidden; }
+
+/* Terakhir Anda lihat: deretan kartu kecil yang bisa digeser */
+.home-recent { padding-top: 2.5rem; padding-bottom: 2.5rem; background: var(--surface-warm); }
+.recent-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .25rem; }
+.recent-list > li { scroll-snap-align: start; }
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .6rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid rgba(142, 99, 55, .18);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color .2s ease, transform .3s var(--ease-out);
+}
+.recent-item:hover { border-color: var(--accent-deep); transform: translateY(-2px); color: var(--ink); }
+.recent-item__thumb {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--light-yellow);
+    color: var(--accent-deep);
+    font-size: 1.4rem;
+}
+.recent-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.recent-item__text { display: flex; flex-direction: column; min-width: 0; }
+.recent-item__name { font-weight: 700; color: var(--dark-brown); font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.recent-item__cat { font-size: .8rem; color: var(--ink-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+    .cart-badge.is-bump, .site-search[open] { animation: none; }
+    .recent-item:hover { transform: none; }
+}
+
+/* Tombol menu menempel ke tombol cepat (sebelumnya margin-left:auto ganda membagi ruang dan membuat tombol cepat di tengah) */
+.nav-quick + .modern-toggler { margin-left: 0 !important; }
+
+/* =====================================================================
+   Kalender event, bagikan produk, petunjuk arah, produk di artikel
+   ===================================================================== */
+
+/* Simpan ke kalender (sidebar detail event, di atas latar kartu CTA) */
+.evd-calendar { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(85, 57, 20, .12); }
+.evd-calendar__label { margin: 0 0 .5rem; font-size: .85rem; font-weight: 700; color: var(--dark-brown); }
+.evd-calendar__actions { display: grid; gap: .5rem; }
+.evd-calendar__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(85, 57, 20, .3);
+    background: #fff;
+    color: var(--dark-brown);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+.evd-calendar__btn:hover { background: var(--light-yellow); border-color: var(--dark-brown); color: var(--dark-brown); }
+.evd-calendar__btn:active { transform: translateY(1px); }
+
+/* Bagikan produk: tombol sekunder di bawah "Tambah ke keranjang"; berubah hijau sebentar setelah link disalin */
+.product-share {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--dark-brown);
+    background: transparent;
+    color: var(--dark-brown);
+    font-weight: 700;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.product-share:hover { background: var(--dark-brown); color: #fff; }
+.product-share:active { transform: translateY(1px); }
+.product-share.is-done, .product-share.is-done:hover { background: #e3f1e0; border-color: #24572a; color: #24572a; }
+.product-share.is-failed, .product-share.is-failed:hover { background: #fff5f5; border-color: #b02a37; color: #b02a37; font-weight: 600; }
+
+/* Petunjuk arah: tautan dengan ikon, dipakai di halaman Kontak dan info "Ambil di toko" */
+.directions-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    margin-top: .25rem;
+    font-weight: 700;
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.directions-link:hover { color: var(--dark-brown); }
+
+/* Produk di artikel ini */
+.article-products-section { border-top: 1px solid rgba(142, 99, 55, .14); }

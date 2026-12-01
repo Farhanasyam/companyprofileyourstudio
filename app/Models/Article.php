@@ -52,6 +52,15 @@ class Article extends Model
         }
     }
 
+    /** Produk yang dibahas artikel ini (dipilih admin), urut sesuai pilihan */
+    public function products()
+    {
+        return $this->belongsToMany(Product::class)
+            ->withPivot('sort_order')
+            ->withTimestamps()
+            ->orderBy('article_product.sort_order');
+    }
+
     // Relationship
     public function user()
     {

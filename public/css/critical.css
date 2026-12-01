@@ -21,210 +21,84 @@ body {
     padding: 0;
 }
 
-/* Lightweight brand loader shown only while the public page is loading. */
+/* Intro bermerek di setiap muat halaman (versi singkat setelah kunjungan pertama, lihat layouts/app.blade.php).
+   Urutan: logo membesar (0-450ms), stabilo kuning tergambar di bawah nama (250-850ms),
+   lalu panel terangkat ke atas seperti tirai saat halaman siap. */
 .site-loader {
     position: fixed;
     inset: 0;
     z-index: 2000;
     display: grid;
     place-items: center;
-    background: var(--light-yellow);
-    transition: opacity .35s ease, visibility .35s ease;
+    /* Krem terang (bukan kuning) agar coretan stabilo kuning terlihat jelas */
+    background: #fffaf2;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path .75s cubic-bezier(.76, 0, .24, 1);
+    /* Pengaman: bila skrip tidak berjalan, intro tetap hilang sendiri setelah 4 detik */
+    animation: site-loader-failsafe 0s linear 4s forwards;
 }
-
-.site-loader--hidden {
-    opacity: 0;
-    visibility: hidden;
-}
-
-.site-loader__mark {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 1rem;
-    background: var(--dark-brown);
-    color: var(--yellow);
-    font-size: 1.5rem;
-    font-weight: 800;
-    box-shadow: 0 8px 24px rgba(85, 57, 20, .2);
-}
-
-.site-loader__mark img {
-    display: block;
-    width: 2.6rem;
-    height: 2.6rem;
-    object-fit: contain;
-    border-radius: .7rem;
-}
-
-.site-loader__ring {
-    position: absolute;
-    width: 5.25rem;
-    height: 5.25rem;
-    border: 3px solid rgba(211, 159, 105, .25);
-    border-top-color: var(--orange);
-    border-right-color: var(--light-brown);
-    border-radius: 50%;
-    animation: site-loader-spin .85s linear infinite;
-}
-
-@keyframes site-loader-spin {
-    to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .site-loader, .site-loader__ring { animation: none; transition: none; }
-}
-
-/* Critical navbar styles */
-.navbar-modern {
-    background: var(--light-yellow);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    border-bottom: none;
-    transition: all 0.3s ease;
-    padding: 0.7rem 0;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-}
-
-.main-content {
-    padding-top: 0;
-    margin-bottom: 0;
-    /* Background sama dengan hero agar strip antara nav dan konten tidak putih */
-    background: linear-gradient(135deg, var(--yellow) 0%, var(--light-brown) 100%);
-}
-
-/* Hilangkan jarak putih antara konten dan footer */
-.footer-no-gap {
-    margin-top: 0 !important;
-}
-body {
-    padding-bottom: 0;
-}
-
-/* Konten pertama menempel di bawah navbar, tanpa jarak putih */
-.main-content > *:first-child {
-    margin-top: 0 !important;
-    padding-top: 100px;
-    margin-bottom: 0;
-}
-
-/* Critical button styles */
-.btn {
-    border-radius: 25px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.btn-primary {
-    background: var(--yellow);
-    border: none;
-    color: var(--dark-brown);
-}
-
-/* Critical card styles */
-.card {
-    transition: all 0.3s ease;
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    padding: 0 !important;
-    height: 100%;
+.site-loader__inner {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+    transition: opacity .3s ease, transform .45s cubic-bezier(.76, 0, .24, 1);
 }
-
-.card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+.site-loader__mark {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1.25rem;
+    background: var(--dark-brown);
+    color: var(--yellow);
+    font-size: 1.9rem;
+    font-weight: 800;
+    animation: site-loader-pop .5s cubic-bezier(.34, 1.56, .64, 1) both;
 }
-
-/* Critical countdown styles */
-.countdown-timer {
-    margin: 1rem 0;
-    position: relative;
-}
-
-.countdown-item-single {
-    background: linear-gradient(135deg, var(--white) 0%, #f8f9fa 100%);
-    border: 3px solid var(--light-brown);
-    border-radius: 20px;
-    padding: 20px 15px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    transition: all 0.3s ease;
-    max-width: 120px;
-    margin: 0 auto;
-}
-
-.countdown-number {
+.site-loader__mark img {
     display: block;
-    font-size: 2.2rem;
-    font-weight: 900;
+    width: 3.4rem;
+    height: 3.4rem;
+    object-fit: contain;
+    border-radius: .8rem;
+}
+.site-loader__name {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 800;
     color: var(--dark-brown);
-    text-shadow: 0 3px 6px rgba(85, 57, 20, 0.2);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 2;
-    line-height: 1;
+    animation: site-loader-rise .5s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+.site-loader__name span {
+    padding: 0 .15em;
+    background-image: linear-gradient(var(--yellow), var(--yellow));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 0% .4em;
+    animation: site-loader-stroke .6s cubic-bezier(.22, 1, .36, 1) .25s forwards;
 }
 
-.countdown-label {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--light-brown);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-top: 8px;
-    position: relative;
-    z-index: 2;
-}
+/* Keluar: isi naik dan memudar, lalu panel terangkat dari bawah ke atas */
+.site-loader--hidden { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.site-loader--hidden .site-loader__inner { opacity: 0; transform: translateY(-24px); }
 
-/* Critical responsive styles */
-@media (max-width: 768px) {
-    .main-content {
-        padding-top: 0;
-    }
-    .main-content > *:first-child {
-        padding-top: 80px;
-    }
-    
-    .countdown-item-single {
-        max-width: 100px;
-        padding: 15px 10px;
-    }
-    
-    .countdown-number {
-        font-size: 1.8rem;
-    }
-    
-    .countdown-label {
-        font-size: 0.7rem;
-    }
-}
+/* Versi singkat (halaman berikutnya dalam sesi): urutan sama, tempo dipercepat */
+.site-loader--quick .site-loader__mark { animation-duration: .35s; }
+.site-loader--quick .site-loader__name { animation-duration: .3s; animation-delay: .05s; }
+.site-loader--quick .site-loader__name span { animation-duration: .35s; animation-delay: .12s; }
+.site-loader--quick { transition-duration: .55s; }
 
-@media (max-width: 576px) {
-    .countdown-item-single {
-        max-width: 80px;
-        padding: 12px 8px;
-    }
-    
-    .countdown-number {
-        font-size: 1.5rem;
-    }
-    
-    .countdown-label {
-        font-size: 0.6rem;
-    }
+@keyframes site-loader-pop { from { opacity: 0; transform: scale(.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes site-loader-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes site-loader-stroke { to { background-size: 100% .4em; } }
+@keyframes site-loader-failsafe { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .site-loader { transition: opacity .2s ease; clip-path: none; }
+    .site-loader--hidden { opacity: 0; }
+    .site-loader__mark, .site-loader__name { animation: none; }
+    .site-loader__name span { animation: none; background-size: 100% .4em; }
+    .site-loader__inner { transition: none; }
 }

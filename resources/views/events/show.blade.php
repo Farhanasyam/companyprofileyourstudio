@@ -3,7 +3,7 @@
 
 @section('content')
 @push('styles')
-<link href="/css/events.css" rel="stylesheet">
+<link href="/css/events.css?v=3" rel="stylesheet">
 @endpush
 
 <!-- Hero -->
@@ -184,6 +184,20 @@
                                 <div class="evd-cta-badge evd-cta-badge--past">
                                     <i class="bi bi-check-circle-fill"></i>
                                     <span class="fw-semibold">{{ __('common.event_ended_msg') }}</span>
+                                </div>
+                            @endif
+                            @if($event->is_upcoming || $event->is_ongoing)
+                                {{-- Simpan jadwal ke kalender pengunjung agar tidak lupa (pengingat .ics: sehari sebelumnya) --}}
+                                <div class="evd-calendar">
+                                    <p class="evd-calendar__label">{{ __('common.add_to_calendar') }}</p>
+                                    <div class="evd-calendar__actions">
+                                        <a href="{{ $event->google_calendar_url }}" target="_blank" rel="noopener" class="evd-calendar__btn">
+                                            <i class="bi bi-google" aria-hidden="true"></i>Google Calendar
+                                        </a>
+                                        <a href="{{ route('events.ics', $event) }}" class="evd-calendar__btn" download>
+                                            <i class="bi bi-calendar-plus" aria-hidden="true"></i>{{ __('common.calendar_other') }}
+                                        </a>
+                                    </div>
                                 </div>
                             @endif
                             <a href="{{ route('events.index') }}" class="evd-cta-back mt-3">

@@ -174,7 +174,7 @@
 
 @if($section === 'order-wa')
 <div class="alert alert-info mt-3">
-    <strong><i class="bi bi-info-circle me-2"></i>Template pesan</strong> — Gunakan placeholder: <code>{company_name}</code> (nama toko), <code>{items}</code> (daftar barang), <code>{nama_pemesan}</code>, <code>{no_hp}</code>, <code>{pengiriman}</code> (metode &amp; alamat kirim), <code>{catatan}</code>. Nomor WA isi format 62xxx (contoh: 6281234567890). Format WhatsApp: <code>*tebal*</code>, <code>_miring_</code>. Kosongkan template untuk kembali ke template bawaan.
+    <strong><i class="bi bi-info-circle me-2"></i>Template pesan:</strong> gunakan placeholder: <code>{company_name}</code> (nama toko), <code>{items}</code> (daftar barang), <code>{nama_pemesan}</code>, <code>{no_hp}</code>, <code>{pengiriman}</code> (metode &amp; alamat kirim), <code>{catatan}</code>. Nomor WA isi format 62xxx (contoh: 6281234567890). Format WhatsApp: <code>*tebal*</code>, <code>_miring_</code>. Kosongkan template untuk kembali ke template bawaan.
 </div>
 @endif
 
@@ -182,8 +182,8 @@
 <!-- Advanced: Individual Settings (untuk pengembang) -->
 <div class="card mt-4">
     <div class="card-header d-flex align-items-center">
-        <button class="btn btn-link text-decoration-none p-0 me-2 text-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#advancedSettings" aria-expanded="false">
-            <i class="bi bi-chevron-down"></i>
+        <button class="btn btn-link text-decoration-none p-0 me-2 text-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#advancedSettings" aria-expanded="false" aria-controls="advancedSettings" aria-label="Buka pengaturan individual">
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
         </button>
         <h5 class="mb-0 text-muted"><i class="bi bi-code-slash me-2"></i>Kelola pengaturan individual (untuk pengembang)</h5>
     </div>
@@ -212,12 +212,12 @@
                                 <td><div class="text-truncate" style="max-width: 180px;" title="{{ $setting->value }}">{{ $setting->value ?: '-' }}</div></td>
                                 <td>
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('admin.settings.show', $setting) }}" class="btn btn-outline-secondary" title="Lihat"><i class="bi bi-eye"></i></a>
-                                        <a href="{{ route('admin.settings.edit', $setting) }}" class="btn btn-outline-secondary" title="Edit"><i class="bi bi-pencil"></i></a>
+                                        <a href="{{ route('admin.settings.show', $setting) }}" class="btn btn-outline-secondary" title="Lihat" aria-label="Lihat"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                        <a href="{{ route('admin.settings.edit', $setting) }}" class="btn btn-outline-secondary" title="Edit" aria-label="Edit"><i class="bi bi-pencil" aria-hidden="true"></i></a>
                                         <form action="{{ route('admin.settings.destroy', $setting) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus pengaturan ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-outline-danger" title="Hapus"><i class="bi bi-trash"></i></button>
+                                            <button type="submit" class="btn btn-outline-danger" title="Hapus" aria-label="Hapus"><i class="bi bi-trash" aria-hidden="true"></i></button>
                                         </form>
                                     </div>
                                 </td>
@@ -283,7 +283,7 @@
                                     <li>Klik <strong>"Simpan Semua Pengaturan"</strong></li>
                                 </ol>
                                 <div class="alert alert-info mt-3">
-                                    <strong>💡 Tips:</strong> Gunakan ukuran Medium (600x450) untuk tampilan yang optimal di website.
+                                    <strong>Tips:</strong> Gunakan ukuran Medium (600x450) untuk tampilan yang optimal di website.
                                 </div>
                             </div>
                         </div>
@@ -348,7 +348,7 @@
                                     <li>Pastikan informasi kontak (telepon, email) dapat diklik</li>
                                 </ol>
                                 <div class="alert alert-warning mt-3">
-                                    <strong>⚠️ Catatan:</strong> Perubahan mungkin memerlukan beberapa menit untuk muncul di website karena caching.
+                                    <strong>Catatan:</strong> Perubahan mungkin memerlukan beberapa menit untuk muncul di website karena caching.
                                 </div>
                             </div>
                         </div>

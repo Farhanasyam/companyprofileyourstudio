@@ -273,4 +273,105 @@ class Event extends Model
             return 'Hari ini';
         }
     }
+
+    // ---------------------------------------------------------------------
+    // Tambah ke kalender (Google Calendar & file .ics)
+    // Tanggal event diisi admin sebagai jam dinding toko, jadi dikirim tanpa
+    // konversi zona waktu dan diberi label zona toko (default Asia/Jakarta).
+    // ---------------------------------------------------------------------
+
+    public static function calendarTimeZone(): string
+    {
+        return Setting::get('company_timezone') ?: 'Asia/Jakarta';
+    }
+
+    /** Selesai event; bila admin tidak mengisi end_date, dianggap 2 jam setelah mulai */
+    public function calendarEnd(): Carbon
+    {
+        $end = $this->end_date && $this->end_date->gt($this->start_date) ? $this->end_date : $this->start_date->copy()->addHours(2);
+
+        return $end->copy();
+    }
+
+    public function calendarDetails(): string
+    {
+        $text = trim(strip_tags((string) ($this->localized_short_description ?: $this->localized_description)));
+        $text = \Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $text), 600);
+
+        return trim($text . "\n\n" . route('events.show', $this));
+    }
+
+    public function getGoogleCalendarUrlAttribute(): string
+    {
+        $fmt = 'Ymd\THis';
+
+        return 'https://calendar.google.com/calendar/render?' . http_build_query([
+            'action' => 'TEMPLATE',
+            'text' => $this->localized_title,
+            'dates' => $this->start_date->format($fmt) . '/' . $this->calendarEnd()->format($fmt),
+            'ctz' => self::calendarTimeZone(),
+            'details' => $this->calendarDetails(),
+            'location' => (string) $this->localized_location,
+        ]);
+    }
+
+    /** Isi file .ics (RFC 5545) untuk kalender ponsel, Outlook, dan Apple Calendar */
+    public function toIcs(): string
+    {
+        $esc = fn (string $s) => str_replace(["\\", ';', ',', "\r\n", "\n"], ['\\\\', '\;', '\,', '\n', '\n'], $s);
+        $fmt = 'Ymd\THis';
+        $tz = self::calendarTimeZone();
+        $host = parse_url(config('app.url'), PHP_URL_HOST) ?: 'localhost';
+
+        $lines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//' . $esc(\App\Helpers\SettingHelper::getCompanyName()) . '//Event//ID',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            // Definisi zona waktu (wajib bagi Outlook bila memakai TZID); zona Indonesia tanpa jam musim panas
+            'BEGIN:VTIMEZONE',
+            'TZID:' . $tz,
+            'BEGIN:STANDARD',
+            'DTSTART:19700101T000000',
+            'TZOFFSETFROM:' . $this->start_date->copy()->shiftTimezone($tz)->format('O'),
+            'TZOFFSETTO:' . $this->start_date->copy()->shiftTimezone($tz)->format('O'),
+            'END:STANDARD',
+            'END:VTIMEZONE',
+            'BEGIN:VEVENT',
+            'UID:event-' . $this->id . '@' . $host,
+            'DTSTAMP:' . now('UTC')->format('Ymd\THis\Z'),
+            'DTSTART;TZID=' . $tz . ':' . $this->start_date->format($fmt),
+            'DTEND;TZID=' . $tz . ':' . $this->calendarEnd()->format($fmt),
+            'SUMMARY:' . $esc((string) $this->localized_title),
+            'DESCRIPTION:' . $esc($this->calendarDetails()),
+            'LOCATION:' . $esc((string) $this->localized_location),
+            'URL:' . route('events.show', $this),
+            // Pengingat sehari sebelum acara
+            'BEGIN:VALARM',
+            'TRIGGER:-P1D',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:' . $esc((string) $this->localized_title),
+            'END:VALARM',
+            'END:VEVENT',
+            'END:VCALENDAR',
+        ];
+
+        // Baris .ics maksimal 75 oktet; lanjutan diawali spasi
+        $folded = array_map(function ($line) {
+            $out = '';
+            while (strlen($line) > 75) {
+                $cut = 75;
+                while ($cut > 0 && (ord($line[$cut]) & 0xC0) === 0x80) {
+                    $cut--; // jangan memotong di tengah karakter UTF-8
+                }
+                $out .= substr($line, 0, $cut) . "\r\n ";
+                $line = substr($line, $cut);
+            }
+
+            return $out . $line;
+        }, $lines);
+
+        return implode("\r\n", $folded) . "\r\n";
+    }
 }

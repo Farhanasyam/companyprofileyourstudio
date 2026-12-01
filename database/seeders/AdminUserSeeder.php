@@ -22,7 +22,7 @@ class AdminUserSeeder extends Seeder
         \App\Models\User::updateOrCreate(
             ['email' => $email],
             [
-                'name' => 'Admin YourStudio',
+                'name' => 'Admin Your Studio Art Store',
                 'password' => $password,
                 'role' => 'admin',
                 'is_active' => true,

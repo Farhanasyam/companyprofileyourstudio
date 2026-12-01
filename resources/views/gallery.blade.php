@@ -2,12 +2,11 @@
 
 @section('content')
 <div class="index-page gallery-page">
-    <section class="py-5 bg-gradient-primary index-hero">
-        <div class="container text-center">
-            <h1 class="display-5 fw-bold mb-3">{{ __('common.gallery') }}</h1>
-            <p class="lead mb-0">{{ __('common.gallery_subtitle') }} {{ \App\Models\Setting::get('company_name', 'YourStudio') }}</p>
-        </div>
-    </section>
+    @include('partials.page-hero', [
+        'title' => __('common.gallery'),
+        'subtitle' => __('common.gallery_subtitle') . ' ' . \App\Models\Setting::get('company_name', 'Your Studio Art Store'),
+        'crumbs' => [__('common.gallery') => null],
+    ])
 
     <section class="py-5 bg-light">
         <div class="container">

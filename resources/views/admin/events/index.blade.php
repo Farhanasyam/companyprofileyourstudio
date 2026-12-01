@@ -138,19 +138,19 @@
                                     <div class="btn-group" role="group">
                                         <a href="{{ route('admin.events.show', $event) }}" 
                                            class="btn btn-sm btn-outline-info" 
-                                           title="Lihat Detail">
-                                            <i class="bi bi-eye"></i>
+                                           title="Lihat Detail" aria-label="Lihat">
+                                            <i class="bi bi-eye" aria-hidden="true"></i>
                                         </a>
                                         <a href="{{ route('admin.events.edit', $event) }}" 
                                            class="btn btn-sm btn-outline-warning" 
-                                           title="Edit">
-                                            <i class="bi bi-pencil"></i>
+                                           title="Edit" aria-label="Edit">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
                                         </a>
                                         <button type="button" 
                                                 class="btn btn-sm btn-outline-danger" 
                                                 title="Hapus"
-                                                onclick="confirmDelete('{{ route('admin.events.destroy', $event) }}', 'Event', 'Apakah Anda yakin ingin menghapus event ini?')">
-                                            <i class="bi bi-trash"></i>
+                                                onclick="confirmDelete('{{ route('admin.events.destroy', $event) }}', 'Event', 'Apakah Anda yakin ingin menghapus event ini?')" aria-label="Hapus">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -228,7 +228,7 @@
                         <div id="editEvent" class="accordion-collapse collapse" data-bs-parent="#eventGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>pensil (✏️)</strong> pada event yang ingin diedit</li>
+                                    <li>Klik ikon <strong>pensil (<i class="bi bi-pencil" aria-hidden="true"></i>)</strong> pada event yang ingin diedit</li>
                                     <li>Ubah informasi yang diperlukan</li>
                                     <li>Untuk mengganti media, upload file baru (akan mengganti yang lama)</li>
                                     <li>Klik <strong>"Update Event"</strong> untuk menyimpan perubahan</li>
@@ -247,7 +247,7 @@
                         <div id="deleteEvent" class="accordion-collapse collapse" data-bs-parent="#eventGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>tempat sampah (🗑️)</strong> pada event yang ingin dihapus</li>
+                                    <li>Klik ikon <strong>tempat sampah (<i class="bi bi-trash" aria-hidden="true"></i>)</strong> pada event yang ingin dihapus</li>
                                     <li>Konfirmasi penghapusan di popup yang muncul</li>
                                     <li>Event dan semua media terkait akan dihapus permanen</li>
                                 </ol>

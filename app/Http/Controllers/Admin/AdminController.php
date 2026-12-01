@@ -17,11 +17,13 @@ class AdminController extends Controller
             'contacts' => \App\Models\Contact::count(),
             'unread_contacts' => \App\Models\Contact::unread()->count(),
             'galleries' => \App\Models\Gallery::count(),
+            'orders' => \App\Models\Order::count(),
         ];
 
+        $recent_orders = \App\Models\Order::latest()->take(5)->get();
         $recent_contacts = \App\Models\Contact::latest()->take(5)->get();
         $recent_articles = \App\Models\Article::latest()->take(5)->get();
 
-        return view('admin.dashboard', compact('stats', 'recent_contacts', 'recent_articles'));
+        return view('admin.dashboard', compact('stats', 'recent_orders', 'recent_contacts', 'recent_articles'));
     }
 }

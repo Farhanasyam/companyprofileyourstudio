@@ -72,20 +72,20 @@
                                 <td>
                                     <div class="btn-group" role="group">
                                         <a href="{{ route('admin.articles.show', $article) }}" 
-                                           class="btn btn-sm btn-outline-info" title="Lihat">
-                                            <i class="bi bi-eye"></i>
+                                           class="btn btn-sm btn-outline-info" title="Lihat" aria-label="Lihat">
+                                            <i class="bi bi-eye" aria-hidden="true"></i>
                                         </a>
                                         <a href="{{ route('admin.articles.edit', $article) }}" 
-                                           class="btn btn-sm btn-outline-warning" title="Edit">
-                                            <i class="bi bi-pencil"></i>
+                                           class="btn btn-sm btn-outline-warning" title="Edit" aria-label="Edit">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
                                         </a>
                                         <form action="{{ route('admin.articles.destroy', $article) }}" 
                                               method="POST" class="d-inline"
                                               onsubmit="return confirm('Yakin ingin menghapus artikel ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                                <i class="bi bi-trash"></i>
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus" aria-label="Hapus">
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
                                             </button>
                                         </form>
                                     </div>
@@ -158,7 +158,7 @@
                         <div id="editArticle" class="accordion-collapse collapse" data-bs-parent="#articleGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>pensil (✏️)</strong> pada artikel yang ingin diedit</li>
+                                    <li>Klik ikon <strong>pensil (<i class="bi bi-pencil" aria-hidden="true"></i>)</strong> pada artikel yang ingin diedit</li>
                                     <li>Ubah informasi yang diperlukan</li>
                                     <li>Untuk mengganti gambar, upload file baru (akan mengganti yang lama)</li>
                                     <li>Klik <strong>"Update Artikel"</strong> untuk menyimpan perubahan</li>
@@ -177,7 +177,7 @@
                         <div id="deleteArticle" class="accordion-collapse collapse" data-bs-parent="#articleGuideAccordion">
                             <div class="accordion-body">
                                 <ol class="mb-0">
-                                    <li>Klik ikon <strong>tempat sampah (🗑️)</strong> pada artikel yang ingin dihapus</li>
+                                    <li>Klik ikon <strong>tempat sampah (<i class="bi bi-trash" aria-hidden="true"></i>)</strong> pada artikel yang ingin dihapus</li>
                                     <li>Konfirmasi penghapusan di popup yang muncul</li>
                                     <li>Artikel dan gambar terkait akan dihapus permanen</li>
                                 </ol>

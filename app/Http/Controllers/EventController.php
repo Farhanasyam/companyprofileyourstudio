@@ -71,6 +71,19 @@ class EventController extends Controller
         return view('events.index', compact('upcomingEvents', 'ongoingEvents', 'pastEvents', 'calendarEvents'));
     }
 
+    /** File .ics untuk tombol "Tambah ke kalender" (ponsel, Outlook, Apple Calendar) */
+    public function ics(Event $event)
+    {
+        if ($event->status !== 'published' || !$event->is_active) {
+            abort(404);
+        }
+
+        return response($event->toIcs(), 200, [
+            'Content-Type' => 'text/calendar; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="' . $event->slug . '.ics"',
+        ]);
+    }
+
     public function show(Event $event)
     {
         if ($event->status !== 'published' || !$event->is_active) {

@@ -28,7 +28,7 @@ class SettingHelper
      */
     public static function getCompanyName()
     {
-        return self::getLocalized('company_name', 'YourStudio');
+        return self::getLocalized('company_name', 'Your Studio Art Store');
     }
 
     /**
@@ -52,7 +52,7 @@ class SettingHelper
      */
     public static function getMetaTitle()
     {
-        return self::getLocalized('meta_title', 'YourStudio - Toko Alat Lukis dan Clay Terpercaya');
+        return self::getLocalized('meta_title', 'Your Studio Art Store - Toko Alat Lukis dan Clay Terpercaya');
     }
 
     /**

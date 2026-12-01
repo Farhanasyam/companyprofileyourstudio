@@ -3,15 +3,11 @@
 @section('content')
 <div class="index-page">
 
-<!-- Hero Section -->
-<section class="py-5 bg-gradient-primary index-hero">
-    <div class="container">
-        <div class="text-center">
-            <h1 class="display-5 fw-bold mb-3">{{ __('common.articles_tips') }}</h1>
-            <p class="lead mb-0">{{ __('common.articles_hero_sub') }}</p>
-        </div>
-    </div>
-</section>
+@include('partials.page-hero', [
+    'title' => __('common.articles_tips'),
+    'subtitle' => __('common.articles_hero_sub'),
+    'crumbs' => [__('common.articles') => null],
+])
 
 <!-- Artikel Unggulan -->
 @if($featuredArticles->count() > 0)

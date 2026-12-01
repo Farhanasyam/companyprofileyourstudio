@@ -150,6 +150,13 @@
             
             <div class="col-lg-6 product-detail-content">
                 <h1 class="display-6 fw-bold mb-3 product-detail-title">{{ $product->localized_name }}</h1>
+                {{-- Dicatat ke "Terakhir Anda lihat" (localStorage di perangkat pengunjung, lihat innovations.js) --}}
+                <span hidden data-viewed-product
+                      data-name="{{ $product->localized_name }}"
+                      data-url="{{ route('products.show', $product) }}"
+                      data-image="{{ $product->display_image_url }}"
+                      data-category="{{ $product->category?->localized_name }}"
+                      data-icon="{{ $product->category?->placeholder_icon ?? 'bi-box-seam' }}"></span>
                 
                 <div class="d-flex align-items-center mb-3">
                     <span class="badge me-2 product-category-badge">{{ $product->category->localized_name }}</span>
@@ -185,7 +192,7 @@
                             @endforeach
                         </div>
                         <small class="variant-hint text-muted d-block mt-2">
-                            {{ __('common.variant_selected') }} <strong id="selectedVariantLabel">—</strong>
+                            {{ __('common.variant_selected') }} <strong id="selectedVariantLabel">{{ __('common.variant_not_selected') }}</strong>
                         </small>
                     </div>
                 @endif
@@ -207,6 +214,14 @@
                 <div class="d-grid gap-3">
                     <button type="button" class="btn btn-lg btn-success btn-add-to-order-cart" id="btnAddProductToOrderCart" data-product-id="{{ $product->id }}">
                         <i class="bi bi-cart-plus me-2"></i>{{ __('common.add_to_cart') }}
+                    </button>
+                    {{-- Bagikan: menu bagikan bawaan ponsel (WhatsApp, Instagram, dll.); di desktop menyalin link --}}
+                    <button type="button" class="product-share" data-share
+                            data-share-title="{{ $product->localized_name }}"
+                            data-share-text="{{ __('common.share_product_text', ['name' => $product->localized_name, 'store' => \App\Helpers\SettingHelper::getCompanyName()]) }}"
+                            data-share-url="{{ route('products.show', $product) }}">
+                        <i class="bi bi-share" aria-hidden="true"></i>
+                        <span data-share-label aria-live="polite">{{ __('common.share_product') }}</span>
                     </button>
                     <!-- Marketplace: Shopee & TikTok (warna brand resmi) -->
                     @if($product->shopee_url || $product->tiktok_url || \App\Models\Setting::get('shopee_url') || \App\Models\Setting::get('tiktok_url'))

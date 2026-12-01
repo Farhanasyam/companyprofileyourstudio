@@ -3,27 +3,12 @@
 
 @section('content')
 <div class="index-page">
-<!-- Category Header -->
-<section class="py-5 bg-gradient-primary index-hero">
-    <div class="container">
-        <nav aria-label="breadcrumb" class="modern-breadcrumb">
-            <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }}</a></li>
-                <li class="breadcrumb-item"><a href="{{ route('products.index') }}">{{ __('common.products') }}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{ $category->localized_name }}</li>
-            </ol>
-        </nav>
-        <div class="text-center">
-            @if($category->image)
-                <img src="{{ $category->image_url }}" alt="{{ $category->localized_name }}" class="rounded-circle mb-3 shadow index-category-thumb" style="width: 120px; height: 120px; object-fit: cover;">
-            @endif
-            <h1 class="display-5 fw-bold mb-3">{{ $category->localized_name }}</h1>
-            @if($category->localized_description)
-                <p class="lead mb-0">{{ $category->localized_description }}</p>
-            @endif
-        </div>
-    </div>
-</section>
+@include('partials.page-hero', [
+    'title' => $category->localized_name,
+    'subtitle' => $category->localized_description,
+    'crumbs' => [__('common.products') => route('products.index'), $category->localized_name => null],
+    'image' => $category->image ? $category->image_url : null,
+])
 
 <!-- Products Grid -->
 <section class="py-5 products-grid-section">

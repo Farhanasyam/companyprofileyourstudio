@@ -2,7 +2,7 @@
 
 @section('content')
 @push('styles')
-<link href="/css/events.css" rel="stylesheet">
+<link href="/css/events.css?v=3" rel="stylesheet">
 @endpush
 
 <div class="ev-page">
@@ -12,13 +12,10 @@
             <h1 class="ev-hero__title">{{ __('common.events_workshop') }}</h1>
             @if(request()->routeIs('events.upcoming'))
                 <p class="ev-hero__sub">{{ __('common.events_upcoming_hero_sub') }}</p>
-                <span class="ev-hero__badge"><i class="bi bi-clock"></i> {{ __('common.events_upcoming_badge') }}</span>
             @elseif(request()->routeIs('events.completed'))
                 <p class="ev-hero__sub">{{ __('common.events_completed_hero_sub') }}</p>
-                <span class="ev-hero__badge"><i class="bi bi-check2-circle"></i> {{ __('common.events_completed_badge') }}</span>
             @else
                 <p class="ev-hero__sub">{{ __('common.events_all_hero_sub') }}</p>
-                <span class="ev-hero__badge"><i class="bi bi-calendar3"></i> {{ __('common.events_all_badge') }}</span>
             @endif
         </div>
     </section>
@@ -29,17 +26,17 @@
             <ul class="ev-filters__list">
                 <li>
                     <a href="{{ route('events.index') }}" class="ev-filters__link {{ request()->routeIs('events.index') ? 'ev-filters__link--active' : '' }}">
-                        <i class="bi bi-calendar3"></i> {{ __('common.events_filter_all') }} <span class="ev-filters__tag">{{ __('common.events_filter_tag_all') }}</span>
+                        <i class="bi bi-calendar3" aria-hidden="true"></i> {{ __('common.events_filter_all') }}
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('events.upcoming') }}" class="ev-filters__link {{ request()->routeIs('events.upcoming') ? 'ev-filters__link--active' : '' }}">
-                        <i class="bi bi-clock"></i> {{ __('common.events_filter_upcoming') }} <span class="ev-filters__tag">{{ __('common.events_filter_tag_upcoming') }}</span>
+                        <i class="bi bi-clock" aria-hidden="true"></i> {{ __('common.events_filter_upcoming') }}
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('events.completed') }}" class="ev-filters__link {{ request()->routeIs('events.completed') ? 'ev-filters__link--active' : '' }}">
-                        <i class="bi bi-check2-circle"></i> {{ __('common.events_filter_past') }} <span class="ev-filters__tag">{{ __('common.events_filter_tag_past') }}</span>
+                        <i class="bi bi-check2-circle" aria-hidden="true"></i> {{ __('common.events_filter_past') }}
                     </a>
                 </li>
             </ul>
@@ -89,7 +86,7 @@
                                                 </div>
                                             </div>
                                         @endif
-                                        <span class="ev-card__btn">{{ __('common.view_detail') }} <i class="bi bi-arrow-right"></i></span>
+                                        <span class="ev-card__btn">{{ __('common.view_detail') }}</span>
                                     </div>
                                 </a>
                             </div>
@@ -121,7 +118,7 @@
                                             <i class="bi bi-geo-alt"></i>
                                             {{ $event->localized_location ?: __('common.location_tba') }}
                                         </div>
-                                        <span class="ev-card__btn">{{ __('common.view_detail') }} <i class="bi bi-arrow-right"></i></span>
+                                        <span class="ev-card__btn">{{ __('common.view_detail') }}</span>
                                     </div>
                                 </a>
                             </div>
@@ -153,7 +150,7 @@
                                             <i class="bi bi-geo-alt"></i>
                                             {{ $event->localized_location ?: __('common.location_tba') }}
                                         </div>
-                                        <span class="ev-card__btn">{{ __('common.view_detail') }} <i class="bi bi-arrow-right"></i></span>
+                                        <span class="ev-card__btn">{{ __('common.view_detail') }}</span>
                                     </div>
                                 </a>
                             </div>

@@ -1,5 +1,5 @@
 /**
- * Optimized JavaScript for YourStudio
+ * Optimized JavaScript for Your Studio Art Store
  * Combines common functionality and optimizes performance
  */
 

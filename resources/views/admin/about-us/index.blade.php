@@ -49,11 +49,11 @@
                             <td>{{ $section->created_at->format('d M Y') }}</td>
                             <td>
                                 <div class="btn-group" role="group">
-                                    <a href="{{ route('admin.about-us.show', $section) }}" class="btn btn-sm btn-outline-info" title="Lihat">
-                                        <i class="bi bi-eye"></i>
+                                    <a href="{{ route('admin.about-us.show', $section) }}" class="btn btn-sm btn-outline-info" title="Lihat" aria-label="Lihat">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>
-                                    <a href="{{ route('admin.about-us.edit', $section) }}" class="btn btn-sm btn-outline-primary" title="Edit">
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="{{ route('admin.about-us.edit', $section) }}" class="btn btn-sm btn-outline-primary" title="Edit" aria-label="Edit">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <form action="{{ route('admin.about-us.toggle', $section) }}" method="POST" class="d-inline">
                                         @csrf
@@ -67,8 +67,8 @@
                                           onsubmit="return confirm('Apakah Anda yakin ingin menghapus section ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                            <i class="bi bi-trash"></i>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus" aria-label="Hapus">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </form>
                                 </div>

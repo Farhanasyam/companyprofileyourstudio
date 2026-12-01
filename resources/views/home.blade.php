@@ -1,67 +1,69 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- Hero Section -->
-<section class="hero-section bg-gradient-primary py-5" style="color: var(--dark-brown);">
+@php
+    $storeAddress = \App\Models\Setting::get('company_address');
+    $storeHours = \App\Models\Setting::get('company_operating_hours');
+    $storePhone = \App\Models\Setting::get('company_phone');
+    $storeLogo = \App\Helpers\BrandHelper::logoUrl();
+    $storeName = \App\Helpers\SettingHelper::getCompanyName();
+    $collage = $heroImages->take(3)->values();
+@endphp
+
+{{-- Hero: judul besar di kiri. Kanan: kolase foto dari Galeri (Hero), atau kartu toko berisi data asli dari Pengaturan bila belum ada foto. --}}
+<section class="home-hero">
     <div class="container">
-        <div class="row align-items-center hero-row">
-            <div class="col-lg-6 hero-col-text">
-                <h1 class="display-4 fw-bold mb-3 hero-title">
-                    {{ \App\Helpers\SettingHelper::getCompanyTagline() }}
-                </h1>
-                <p class="lead mb-4 hero-desc">
-                    {{ \App\Helpers\SettingHelper::getCompanyDescription() }}
-                </p>
-                <div class="hero-btns d-flex flex-wrap gap-3">
-                    <a href="{{ route('products.index') }}" class="btn btn-warning btn-lg">
-                        <i class="bi bi-box me-2"></i>{{ __('common.view_products') }}
-                    </a>
-                    <a href="{{ route('contact') }}" class="btn btn-outline-light btn-lg">
-                        <i class="bi bi-telephone me-2"></i>{{ __('common.contact_us') }}
-                    </a>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h1 class="home-hero__title" data-enter style="--enter-delay: 80ms">{{ \App\Helpers\SettingHelper::getCompanyTagline() }}</h1>
+                <p class="home-hero__desc" data-enter style="--enter-delay: 200ms">{{ \App\Helpers\SettingHelper::getCompanyDescription() }}</p>
+                <div class="d-flex flex-wrap gap-2" data-enter style="--enter-delay: 320ms">
+                    <a href="{{ route('products.index') }}" class="home-btn home-btn--primary">{{ __('common.view_products') }} <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+                    <button type="button" class="home-btn home-btn--ghost" data-bs-toggle="modal" data-bs-target="#orderManualModal">
+                        <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>{{ __('common.shop_now') }}
+                    </button>
                 </div>
             </div>
-            <div class="col-lg-6 hero-col-image">
-                @if($heroImages->count() > 0)
-                    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
-                        <div class="carousel-inner">
-                            @foreach($heroImages as $index => $image)
-                                <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
-                                    <img src="{{ $image->image_url }}" 
-                                         class="d-block w-100 rounded shadow" 
-                                         alt="{{ $image->title }}"
-                                         width="800" height="450"
-                                         fetchpriority="{{ $index === 0 ? 'high' : 'low' }}"
-                                         loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
-                                         style="height: 450px; object-fit: cover;">
-                                </div>
-                            @endforeach
-                        </div>
-                        @if($heroImages->count() > 1)
-                            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon"></span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-                                <span class="carousel-control-next-icon"></span>
-                            </button>
-                        @endif
+            <div class="col-lg-6" data-enter style="--enter-delay: 420ms">
+                @if($collage->count() > 0)
+                    <div class="hero-collage {{ $collage->count() === 1 ? 'hero-collage--single' : '' }}">
+                        @foreach($collage as $index => $image)
+                            <figure class="hero-collage__item hero-collage__item--{{ $index + 1 }}" data-parallax="{{ [0, -0.06, 0.05][$index] }}">
+                                <img src="{{ $image->image_url }}" alt="{{ $image->title }}"
+                                     width="800" height="600"
+                                     fetchpriority="{{ $index === 0 ? 'high' : 'low' }}"
+                                     loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
+                            </figure>
+                        @endforeach
                     </div>
                 @else
-                    {{-- Ilustrasi brand saat admin belum mengunggah gambar hero --}}
-                    <div class="brand-visual" aria-hidden="true">
-                        <span class="brand-visual__blob brand-visual__blob--a"></span>
-                        <span class="brand-visual__blob brand-visual__blob--b"></span>
-                        <span class="brand-visual__tile brand-visual__tile--1"><i class="bi bi-palette2"></i></span>
-                        <span class="brand-visual__tile brand-visual__tile--2"><i class="bi bi-brush"></i></span>
-                        <span class="brand-visual__tile brand-visual__tile--3"><i class="bi bi-droplet-half"></i></span>
-                        <div class="brand-visual__card">
-                            <i class="bi bi-stars"></i>
-                            <strong>{{ \App\Helpers\SettingHelper::getCompanyName() }}</strong>
-                            <div class="brand-visual__chips">
-                                @foreach($categories->take(3) as $cat)
-                                    <span>{{ $cat->localized_name }}</span>
-                                @endforeach
-                            </div>
+                    <div class="store-card ms-lg-4">
+                        <div class="store-card__logo">
+                            @if($storeLogo)
+                                <img src="{{ $storeLogo }}" alt="" width="52" height="52">
+                            @else
+                                <strong class="text-dark-brown fs-3">{{ mb_substr($storeName, 0, 1) }}</strong>
+                            @endif
+                        </div>
+                        <p class="store-card__name">{{ $storeName }}</p>
+                        <ul class="store-card__list">
+                            @if($storeAddress)
+                                <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span><strong>{{ __('common.address') }}</strong>{{ $storeAddress }}</span></li>
+                            @endif
+                            @if($storeHours)
+                                <li><i class="bi bi-clock" aria-hidden="true"></i><span><strong>{{ __('common.operating_hours') }}</strong>{{ $storeHours }}<span class="store-status store-status--dark mt-1" data-store-status hidden></span></span></li>
+                            @endif
+                            @if($storePhone)
+                                <li><i class="bi bi-telephone" aria-hidden="true"></i><span><strong>{{ __('common.phone') }}</strong>{{ $storePhone }}</span></li>
+                            @endif
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2">
+                            @if($directionsUrl = \App\Helpers\StoreLocation::directionsUrl())
+                                <a href="{{ $directionsUrl }}" target="_blank" rel="noopener" class="home-btn home-btn--accent">
+                                    <i class="bi bi-sign-turn-right me-2" aria-hidden="true"></i>{{ __('common.directions') }}
+                                </a>
+                            @endif
+                            <a href="{{ route('contact') }}" class="home-btn home-btn--on-dark">{{ __('common.contact_us') }}</a>
                         </div>
                     </div>
                 @endif
@@ -70,157 +72,160 @@
     </div>
 </section>
 
-<!-- Categories Section (3 item) -->
+{{-- Kategori: grid di layar lebar, rak geser di ponsel --}}
 @if($categories->count() > 0)
-<section class="py-5 bg-gradient-primary homepage-categories-section">
+<section class="home-section homepage-categories-section">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-2" style="color: var(--dark-brown);">{{ __('common.product_categories') }}</h2>
-            <p class="lead mb-0" style="color: var(--dark-brown); opacity: 0.85;">{{ __('common.category_tagline') }}</p>
+        <div class="home-head" data-reveal="up">
+            <div>
+                <h2 class="home-head__title"><span class="hl">{{ __('common.product_categories') }}</span></h2>
+                <p class="home-head__sub">{{ __('common.category_tagline') }}</p>
+            </div>
+            <a href="{{ route('products.index') }}" class="home-head__link">{{ __('common.view_all_categories') }}</a>
         </div>
-        <div class="row g-3 justify-content-center">
+        <div class="row g-3 cat-rail">
             @foreach($categories as $category)
                 <div class="col-12 col-sm-6 col-lg-4">
                     @include('partials.category-tile', ['category' => $category])
                 </div>
             @endforeach
         </div>
-        <div class="text-center mt-5">
-            <a href="{{ route('products.index') }}" class="btn btn-dark rounded-pill px-4 py-2 btn-home-section">
-                <i class="bi bi-grid-3x3-gap me-2"></i>{{ __('common.view_all_categories') }}
-            </a>
-        </div>
     </div>
 </section>
 @endif
 
-<!-- Produk Section (3 item) - Kartu produk dari awal -->
-@if($featuredProducts->count() > 0)
-<section class="py-5 bg-gradient-secondary homepage-products-section">
+{{-- Terakhir Anda lihat: diisi browser dari riwayat lokal pengunjung; tetap tersembunyi bila kosong --}}
+<section class="home-section home-recent" id="recentlyViewed" hidden aria-labelledby="recentlyViewedTitle">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-2" style="color: var(--dark-brown);">{{ __('common.featured_products') }}</h2>
-            <p class="lead mb-0" style="color: var(--dark-brown);">{{ __('common.featured_products_sub') }}</p>
+        <div class="home-head">
+            <div>
+                <h2 class="home-head__title" id="recentlyViewedTitle"><span class="hl">{{ __('common.recently_viewed') }}</span></h2>
+                <p class="home-head__sub">{{ __('common.recently_viewed_sub') }}</p>
+            </div>
+            <button type="button" class="home-head__link border-0 bg-transparent p-0" data-recent-clear>{{ __('common.recently_viewed_clear') }}</button>
         </div>
-        <div class="row g-4 justify-content-center">
+        <ul class="recent-list list-unstyled mb-0" data-recent-list></ul>
+    </div>
+</section>
+
+{{-- Produk unggulan --}}
+@if($featuredProducts->count() > 0)
+<section class="home-section home-section--soft homepage-products-section">
+    <div class="container">
+        <div class="home-head" data-reveal="up">
+            <div>
+                <h2 class="home-head__title"><span class="hl">{{ __('common.featured_products') }}</span></h2>
+                <p class="home-head__sub">{{ __('common.featured_products_sub') }}</p>
+            </div>
+            <a href="{{ route('products.index') }}" class="home-head__link">{{ __('common.view_all') }} {{ __('common.products') }}</a>
+        </div>
+        <div class="row g-4">
             @foreach($featuredProducts->take(3) as $product)
                 <div class="col-md-6 col-lg-4">
                     @include('partials.product-card', ['product' => $product, 'variant' => 'home'])
                 </div>
             @endforeach
         </div>
-        <div class="text-center mt-5">
-            <a href="{{ route('products.index') }}" class="btn btn-light rounded-pill px-4 py-2">
-                <i class="bi bi-box-seam me-2"></i>{{ __('common.view_all') }} {{ __('common.products') }}
-            </a>
-        </div>
     </div>
 </section>
 @endif
 
-<!-- Event Section (3 item) -->
+{{-- Cara pesan: tiga langkah ini sama persis dengan tiga bagian di jendela pesanan --}}
+<section class="home-order">
+    <div class="container">
+        <div class="row g-4 align-items-end">
+            <div class="col-lg-4" data-reveal="left">
+                <h2 class="home-order__title">{{ __('common.cta_ready_title') }}</h2>
+                <p class="home-order__sub">{{ __('common.cta_ready_sub') }}</p>
+            </div>
+            <div class="col-lg-8">
+                <ol class="home-order__steps">
+                    <li class="home-order__step" data-reveal="up">
+                        <h3>{{ __('common.order_step_items') }}</h3>
+                        <p>{{ __('common.order_step_items_sub') }}</p>
+                    </li>
+                    <li class="home-order__step" data-reveal="up" style="--reveal-delay: 120ms">
+                        <h3>{{ __('common.order_step_data') }}</h3>
+                        <p>{{ __('common.order_step_data_sub') }}</p>
+                    </li>
+                    <li class="home-order__step" data-reveal="up" style="--reveal-delay: 240ms">
+                        <h3>{{ __('common.order_step_send') }}</h3>
+                        <p>{{ __('common.order_step_send_sub') }}</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <div class="home-order__cta" data-reveal="up">
+            <button type="button" class="home-btn home-btn--accent" data-bs-toggle="modal" data-bs-target="#orderManualModal">
+                <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>{{ __('common.shop_now') }}
+            </button>
+            <a href="{{ route('products.index') }}" class="home-btn home-btn--on-dark">{{ __('common.view_catalog') }}</a>
+        </div>
+    </div>
+</section>
+
+{{-- Event: judul di kolom kiri, daftar jadwal di kanan --}}
 @if($upcomingEvents->count() > 0)
-<section class="py-5 bg-gradient-success homepage-events-section">
+<section class="home-section homepage-events-section">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-2" style="color: var(--dark-brown);">{{ __('common.upcoming_events') }}</h2>
-            <p class="lead mb-0" style="color: var(--medium-brown);">{{ __('common.upcoming_events_sub') }}</p>
-        </div>
-        <div class="row g-4 justify-content-center">
-            @foreach($upcomingEvents->take(3) as $event)
-                <div class="col-md-6 col-lg-4">
-                    <div class="card event-card h-100 border-0 shadow rounded-4 overflow-hidden">
-                        <a href="{{ route('events.show', $event) }}" class="text-decoration-none">
-                            <div class="home-img-box home-img-box--event position-relative">
-                                @if($event->image)
-                                    <img src="{{ $event->image_url }}" alt="{{ $event->title }}" class="home-img-box__img" loading="lazy" decoding="async">
-                                @else
-                                    <div class="home-img-box__placeholder"><i class="bi bi-calendar-event text-muted fs-1"></i></div>
-                                @endif
-                                <div class="event-overlay">
-                                    <div class="event-badge"><i class="bi bi-calendar-event me-1"></i>{{ __('common.event_badge') }}</div>
-                                    <div class="event-status-badge"><i class="bi bi-clock me-1"></i>{{ __('common.upcoming_badge') }}</div>
-                                </div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <div class="event-meta mb-2">
-                                <small class="text-muted">
-                                    <i class="bi bi-calendar3 me-1"></i>{{ $event->start_date->format('d M Y') }}
-                                </small>
-                            </div>
-                            <h5 class="card-title event-title fw-bold" style="color: #000 !important;">{{ $event->localized_title }}</h5>
-                            <p class="card-text event-description small" style="color: #333 !important;">
-                                {{ Str::limit($event->localized_short_description ?: $event->localized_description, 100) }}
-                            </p>
-                            <div class="event-info mb-3">
-                                <small class="text-muted"><i class="bi bi-geo-alt me-1"></i>{{ $event->localized_location ?: __('common.location_tba') }}</small>
-                            </div>
-                            <div class="countdown-timer mb-3" data-event-id="{{ $event->id }}" data-date="{{ $event->start_date->format('Y-m-d H:i:s') }}">
-                                <div class="text-center">
-                                    <div class="countdown-item-single">
-                                        <span class="countdown-number days">00</span>
-                                        <small class="countdown-label">{{ __('common.days') }}</small>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-footer bg-transparent border-0">
-                            <a href="{{ route('events.show', $event) }}" class="btn btn-primary rounded-pill w-100">{{ __('common.view_event') }}</a>
-                        </div>
-                    </div>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="home-events__intro" data-reveal="left">
+                    <h2 class="home-head__title"><span class="hl">{{ __('common.upcoming_events') }}</span></h2>
+                    <p class="home-head__sub">{{ __('common.upcoming_events_sub') }}</p>
+                    <a href="{{ route('events.index') }}" class="home-head__link">{{ __('common.all_events') }}</a>
                 </div>
-            @endforeach
-        </div>
-        <div class="text-center mt-5">
-            <a href="{{ route('events.index') }}" class="btn btn-dark rounded-pill px-4 py-2 btn-home-section">
-                <i class="bi bi-calendar3-event me-2"></i>{{ __('common.all_events') }}
-            </a>
+            </div>
+            <div class="col-lg-8">
+                <ul class="home-events list-unstyled mb-0">
+                    @foreach($upcomingEvents->take(3) as $event)
+                        <li>
+                            <a href="{{ route('events.show', $event) }}" class="home-event">
+                                <span class="home-event__date" aria-hidden="true">
+                                    <strong>{{ $event->start_date->format('d') }}</strong>
+                                    <span>{{ $event->start_date->translatedFormat('M Y') }}</span>
+                                </span>
+                                <span class="home-event__body">
+                                    <span class="home-event__title">{{ $event->localized_title }}</span>
+                                    <span class="home-event__meta">
+                                        <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ $event->start_date->translatedFormat('d M Y, H:i') }}</span>
+                                        <span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ $event->localized_location ?: __('common.location_tba') }}</span>
+                                    </span>
+                                    <span class="home-event__desc">{{ Str::limit($event->localized_short_description ?: strip_tags($event->localized_description), 110) }}</span>
+                                </span>
+                                @if($event->image)
+                                    <img src="{{ $event->image_url }}" alt="" class="home-event__img" width="160" height="120" loading="lazy" decoding="async">
+                                @endif
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
     </div>
 </section>
 @endif
 
-<!-- Artikel Section (3 item) -->
+{{-- Artikel: artikel pertama besar, sisanya bertumpuk di kanan --}}
 @if($featuredArticles->count() > 0)
-<section class="py-5 bg-gradient-primary homepage-articles-section">
+@php $articleCount = min($featuredArticles->count(), 3); @endphp
+<section class="home-section home-section--soft homepage-articles-section">
     <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold mb-2" style="color: var(--dark-brown);">{{ __('common.latest_articles') }}</h2>
-            <p class="lead mb-0" style="color: var(--medium-brown);">{{ __('common.articles_sub') }}</p>
+        <div class="home-head" data-reveal="up">
+            <div>
+                <h2 class="home-head__title"><span class="hl">{{ __('common.latest_articles') }}</span></h2>
+                <p class="home-head__sub">{{ __('common.articles_sub') }}</p>
+            </div>
+            <a href="{{ route('articles.index') }}" class="home-head__link">{{ __('common.view_all_articles') }}</a>
         </div>
-        <div class="row g-4 justify-content-center">
+        <div class="home-articles {{ $articleCount === 1 ? 'home-articles--single' : 'home-articles--many' }}">
             @foreach($featuredArticles->take(3) as $article)
-                <div class="col-md-6 col-lg-4">
+                <div>
                     @include('partials.article-card', ['article' => $article, 'featured' => (bool) $article->is_featured])
                 </div>
             @endforeach
         </div>
-        <div class="text-center mt-5">
-            <a href="{{ route('articles.index') }}" class="btn btn-dark rounded-pill px-4 py-2 btn-home-section">
-                <i class="bi bi-journal-text me-2"></i>{{ __('common.view_all_articles') }}
-            </a>
-        </div>
     </div>
 </section>
 @endif
-
-<!-- CTA Section -->
-<section class="py-5 cta-section-home">
-    <div class="container text-center">
-        <h2 class="cta-section-home__title">{{ __('common.cta_ready_title') }}</h2>
-        <p class="cta-section-home__subtitle">{{ __('common.cta_ready_sub') }}</p>
-        <div class="homepage-cta-buttons">
-            <button type="button" class="homepage-btn homepage-btn-primary border-0" data-bs-toggle="modal" data-bs-target="#orderManualModal" title="{{ __('common.order_via_wa') }}">
-                <i class="bi bi-cart-plus me-2"></i>{{ __('common.shop_now') }}
-            </button>
-            <a href="{{ route('products.index') }}" class="homepage-btn homepage-btn-outline">
-                <i class="bi bi-box me-2"></i>{{ __('common.view_catalog') }}
-            </a>
-        </div>
-    </div>
-</section>
 @endsection
-
-{{-- Countdown styles and scripts are now loaded from external files --}}
-

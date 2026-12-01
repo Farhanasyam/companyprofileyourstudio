@@ -14,12 +14,12 @@ class SettingsSeeder extends Seeder
     {
         $settings = [
             // Company Information (Indonesian)
-            ['key' => 'company_name', 'value' => 'YourStudio', 'type' => 'text', 'group' => 'company', 'description' => 'Nama perusahaan'],
+            ['key' => 'company_name', 'value' => 'Your Studio Art Store', 'type' => 'text', 'group' => 'company', 'description' => 'Nama perusahaan'],
             ['key' => 'company_tagline', 'value' => 'Wujudkan Kreativitas Anda Bersama Kami', 'type' => 'text', 'group' => 'company', 'description' => 'Tagline perusahaan'],
             ['key' => 'company_description', 'value' => 'Toko alat lukis dan clay terpercaya dengan kualitas terbaik untuk mewujudkan kreativitas Anda', 'type' => 'textarea', 'group' => 'company', 'description' => 'Deskripsi perusahaan'],
             
             // Company Information (English)
-            ['key' => 'company_name_en', 'value' => 'YourStudio', 'type' => 'text', 'group' => 'company', 'description' => 'Company name (English)'],
+            ['key' => 'company_name_en', 'value' => 'Your Studio Art Store', 'type' => 'text', 'group' => 'company', 'description' => 'Company name (English)'],
             ['key' => 'company_tagline_en', 'value' => 'Bring Your Creativity to Life With Us', 'type' => 'text', 'group' => 'company', 'description' => 'Company tagline (English)'],
             ['key' => 'company_description_en', 'value' => 'Trusted paint and clay tools store with the best quality to bring your creativity to life', 'type' => 'textarea', 'group' => 'company', 'description' => 'Company description (English)'],
             ['key' => 'company_address', 'value' => 'Jl. Contoh Alamat No. 123, Kota Anda', 'type' => 'textarea', 'group' => 'company', 'description' => 'Alamat perusahaan'],
@@ -36,16 +36,16 @@ class SettingsSeeder extends Seeder
             ['key' => 'tiktok_url', 'value' => 'https://www.tiktok.com/@your_____studio', 'type' => 'text', 'group' => 'social', 'description' => 'URL TikTok'],
             
             // SEO (Indonesian)
-            ['key' => 'meta_title', 'value' => 'YourStudio - Toko Alat Lukis dan Clay Terpercaya', 'type' => 'text', 'group' => 'seo', 'description' => 'Meta title website'],
+            ['key' => 'meta_title', 'value' => 'Your Studio Art Store - Toko Alat Lukis dan Clay Terpercaya', 'type' => 'text', 'group' => 'seo', 'description' => 'Meta title website'],
             ['key' => 'meta_description', 'value' => 'Toko alat lukis dan clay terpercaya dengan kualitas terbaik. Temukan berbagai produk untuk mewujudkan kreativitas Anda.', 'type' => 'textarea', 'group' => 'seo', 'description' => 'Meta description website'],
             
             // SEO (English)
-            ['key' => 'meta_title_en', 'value' => 'YourStudio - Trusted Paint and Clay Tools Store', 'type' => 'text', 'group' => 'seo', 'description' => 'Meta title website (English)'],
+            ['key' => 'meta_title_en', 'value' => 'Your Studio Art Store - Trusted Paint and Clay Tools Store', 'type' => 'text', 'group' => 'seo', 'description' => 'Meta title website (English)'],
             ['key' => 'meta_description_en', 'value' => 'Trusted paint and clay tools store with the best quality. Find various products to bring your creativity to life.', 'type' => 'textarea', 'group' => 'seo', 'description' => 'Meta description website (English)'],
             ['key' => 'meta_keywords', 'value' => 'alat lukis, clay, cat air, cat akrilik, kuas, kanvas, paket DIY', 'type' => 'text', 'group' => 'seo', 'description' => 'Meta keywords'],
             
             // Open Graph
-            ['key' => 'og_title', 'value' => 'YourStudio - Toko Alat Lukis dan Clay Terpercaya', 'type' => 'text', 'group' => 'seo', 'description' => 'Open Graph title'],
+            ['key' => 'og_title', 'value' => 'Your Studio Art Store - Toko Alat Lukis dan Clay Terpercaya', 'type' => 'text', 'group' => 'seo', 'description' => 'Open Graph title'],
             ['key' => 'og_description', 'value' => 'Toko alat lukis dan clay terpercaya dengan kualitas terbaik. Temukan berbagai produk untuk mewujudkan kreativitas Anda.', 'type' => 'textarea', 'group' => 'seo', 'description' => 'Open Graph description'],
             ['key' => 'og_image', 'value' => '', 'type' => 'image', 'group' => 'seo', 'description' => 'Open Graph image'],
             

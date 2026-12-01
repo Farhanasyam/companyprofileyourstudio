@@ -1,20 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- Hero Section -->
-<section class="hero-contact position-relative overflow-hidden">
-    <div class="hero-bg"></div>
-    <div class="container position-relative">
-        <div class="row align-items-center min-vh-50">
-            <div class="col-lg-8 mx-auto text-center" style="color: var(--dark-brown);">
-                <div class="hero-content">
-                    <h1 class="display-3 fw-bold mb-4 animate-fade-in">{{ __('common.contact_us') }}</h1>
-                    <p class="lead fs-4 mb-5 animate-fade-in-delay">{{ __('common.contact_hero_sub') }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+@include('partials.page-hero', [
+    'title' => __('common.contact_us'),
+    'subtitle' => __('common.contact_hero_sub'),
+    'crumbs' => [__('common.contact') => null],
+    'modifier' => 'page-hero--contact',
+])
 
 <!-- Contact Form & Info -->
 <section class="py-5 bg-light">
@@ -144,6 +136,11 @@
                                 <p class="text-muted mb-0">
                                     {{ \App\Models\Setting::get('maps_address', \App\Models\Setting::get('company_address', 'Jl. Contoh No. 123, Jakarta')) }}
                                 </p>
+                                @if($contactDirections = \App\Helpers\StoreLocation::directionsUrl())
+                                    <a href="{{ $contactDirections }}" target="_blank" rel="noopener" class="directions-link">
+                                        <i class="bi bi-sign-turn-right" aria-hidden="true"></i>{{ __('common.directions') }}
+                                    </a>
+                                @endif
                             </div>
                         </div>
                         
@@ -184,6 +181,7 @@
                                 <p class="text-muted mb-0">
                                     {{ \App\Models\Setting::get('company_operating_hours', __('common.operating_hours_default')) }}
                                 </p>
+                                <span class="store-status mt-1" data-store-status hidden></span>
                             </div>
                         </div>
                     </div>

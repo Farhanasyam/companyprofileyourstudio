@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * Katalog produk dari daftar barang YourStudio (November 2026), TANPA harga.
+ * Katalog produk dari daftar barang Your Studio Art Store (November 2026), TANPA harga.
  *
  * - Barang dengan nama sama (beda SKU/varian) digabung jadi satu produk; SKU dicatat di spesifikasi.
  * - Produk dicocokkan lewat slug: produk lama dengan slug sama diperbarui (gambar & link marketplace tetap).
@@ -269,7 +269,7 @@ TXT;
                     'specifications' => $specs,
                     'is_active' => true,
                     'sort_order' => $index + 1,
-                    'meta_title' => $item['name'] . ' - YourStudio',
+                    'meta_title' => $item['name'] . ' - Your Studio Art Store',
                     'meta_description' => Str::limit($item['name'] . '. ' . $copyId, 155),
                     'meta_description_en' => Str::limit($item['name'] . '. ' . $copyEn, 155),
                 ]);

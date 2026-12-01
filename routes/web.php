@@ -80,6 +80,8 @@ Route::post('/contact', [App\Http\Controllers\HomeController::class, 'storeConta
 // Order: daftar produk (cached, lazy-load) + simpan order ke DB
 Route::get('/order/products', [App\Http\Controllers\OrderController::class, 'products'])->name('order.products');
 Route::post('/order', [App\Http\Controllers\OrderController::class, 'store'])->name('order.store')->middleware('throttle:order');
+// Indeks pencarian instan (produk + kategori aktif), disaring di browser
+Route::get('/search/index.json', [App\Http\Controllers\SearchController::class, 'index'])->name('search.index');
 // Dropdown wilayah berjenjang (provinsi → kota/kab → kecamatan → kelurahan) untuk alamat pengiriman
 Route::get('/wilayah-cocokkan', [App\Http\Controllers\WilayahController::class, 'match'])
     ->name('wilayah.match')
@@ -105,6 +107,7 @@ Route::get('/events', [App\Http\Controllers\EventController::class, 'index'])->n
 Route::get('/events/upcoming', [App\Http\Controllers\EventController::class, 'upcoming'])->name('events.upcoming')->middleware($pageCache);
 Route::get('/events/completed', [App\Http\Controllers\EventController::class, 'completed'])->name('events.completed')->middleware($pageCache);
 Route::get('/events/{event:slug}', [App\Http\Controllers\EventController::class, 'show'])->name('events.show')->middleware($pageCache);
+Route::get('/events/{event:slug}/calendar.ics', [App\Http\Controllers\EventController::class, 'ics'])->name('events.ics');
 
 // SEO: sitemap & robots dibuat dinamis agar URL selalu sesuai APP_URL dan data terbaru
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'sitemap'])->name('sitemap');

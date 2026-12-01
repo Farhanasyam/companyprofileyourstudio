@@ -11,18 +11,16 @@
         @if($article->featured_image)
             <img src="{{ $article->featured_image_url }}" alt="{{ $title }}" class="art-card__img" loading="lazy" decoding="async">
         @else
-            <span class="art-card__noimg"><i class="bi bi-newspaper"></i></span>
+            <span class="art-card__noimg"><i class="bi bi-newspaper" aria-hidden="true"></i></span>
         @endif
         @if($featured)
-            <span class="art-card__badge art-card__badge--featured"><i class="bi bi-star-fill me-1"></i>{{ __('common.featured') }}</span>
-        @else
-            <span class="art-card__badge">{{ __('common.articles') }}</span>
+            <span class="art-card__badge art-card__badge--featured">{{ __('common.featured') }}</span>
         @endif
     </a>
     <div class="art-card__body">
         <div class="art-card__meta">
-            <span><i class="bi bi-calendar3"></i> {{ ($article->published_at ?? $article->created_at)?->format('d M Y') ?? '-' }}</span>
-            <span><i class="bi bi-eye"></i> {{ $article->views }}</span>
+            <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ ($article->published_at ?? $article->created_at)?->format('d M Y') ?? '-' }}</span>
+            <span><i class="bi bi-eye" aria-hidden="true"></i><span class="visually-hidden">Dilihat</span> {{ $article->views }}</span>
         </div>
         <h3 class="art-card__title">
             <a href="{{ route('articles.show', $article) }}">{{ $title }}</a>
@@ -37,7 +35,7 @@
         @endif
         <div class="art-card__actions">
             <a href="{{ route('articles.show', $article) }}" class="art-card__read-btn">
-                <i class="bi bi-arrow-right-circle"></i> {{ __('common.read_article') }}
+                {{ __('common.read_article') }}
             </a>
         </div>
     </div>

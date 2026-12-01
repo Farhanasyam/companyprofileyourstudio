@@ -21,19 +21,26 @@ document.addEventListener('DOMContentLoaded', function() {
     // ─── LocalStorage cart persistence ───────────────────────────────────────
     var CART_KEY = 'ys_order_cart';
 
+    // Beri tahu badge keranjang di navbar (innovations.js) bahwa isi keranjang berubah
+    function notifyCartChange(items) {
+        try { document.dispatchEvent(new CustomEvent('ys:cart-change', { detail: { items: items || [] } })); } catch(e) {}
+    }
+
     function saveCartToStorage() {
+        var items = collectOrderItems();
         try {
-            var items = collectOrderItems();
             if (items.length > 0) {
                 localStorage.setItem(CART_KEY, JSON.stringify(items));
             } else {
                 localStorage.removeItem(CART_KEY);
             }
         } catch(e) {}
+        notifyCartChange(items);
     }
 
     function clearCartStorage() {
         try { localStorage.removeItem(CART_KEY); } catch(e) {}
+        notifyCartChange([]);
     }
 
     // Pulihkan keranjang dari localStorage setelah produk selesai di-load
